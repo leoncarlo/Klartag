@@ -9,184 +9,70 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  padding: 28px 20px;
+  padding: 28px 18px;
   background: #f5f4ee;
   color: #293d32;
   font-family: -apple-system, BlinkMacSystemFont, sans-serif;
 }
-header { margin: 15px 0 30px; }
-.logo { font-size: 30px; font-weight: 800; letter-spacing: -1.5px; }
-.subtitle { color: #849087; font-size: 10px; letter-spacing: 2px; margin-top: 5px; }
-h1 {
-  font-size: 29px;
-  line-height: 1.2;
-  margin: 12px 0;
-  letter-spacing: -1px;
-}
-.date { color: #879087; font-size: 14px; }
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 20px;
-  margin-bottom: 17px;
-  box-shadow: 0 4px 18px #293d3209;
-}
-.card h2 { font-size: 17px; margin: 0 0 17px; }
-.counter {
-  float: right;
-  color: #829384;
-  font-size: 12px;
-}
-.task {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 0;
-  border-bottom: 1px solid #f0f0eb;
-}
-.task:last-child { border: 0; }
-.task input { accent-color: #69836e; width: 19px; height: 19px; }
-.task.done span { text-decoration: line-through; color: #a4aca5; }
-.task span {
-  flex: 1;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-.delete {
-  border: 0;
-  background: transparent;
-  color: #a3aaa3;
-  font-size: 19px;
-  padding: 4px 8px;
-}
-.add { display: flex; gap: 8px; margin-top: 14px; }
-input[type="text"], textarea {
-  width: 100%;
-  border: 1px solid #e8ebe4;
-  border-radius: 11px;
-  padding: 13px;
-  font: inherit;
-  font-size: 14px;
-  outline: none;
-  background: #fbfbf8;
-  color: #293d32;
-}
-input:focus, textarea:focus { border-color: #8ca18d; }
-button.addbtn {
-  border: 0;
-  background: #526e58;
-  color: white;
-  border-radius: 11px;
-  padding: 0 17px;
-  font-size: 21px;
-}
-.progress-number {
+header { margin: 15px 0 25px; }
+.logo {
   font-size: 30px;
   font-weight: 800;
-  letter-spacing: -1px;
+  letter-spacing: -1.5px;
 }
-.progress-label { color: #849087; font-size: 12px; margin-top: 4px; }
-.progress-track {
-  height: 10px;
-  background: #e9eee7;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 12px;
-}
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: #819681;
-  border-radius: 20px;
-  transition: width .3s ease;
-}
-.progress-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.stat { background: #f7f8f4; border-radius: 14px; padding: 14px; }
-.stat strong { display: block; font-size: 24px; margin-bottom: 4px; }
-.stat span { color: #849087; font-size: 11px; }
-.week-chart {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 8px;
-  height: 115px;
-  padding-top: 10px;
-}
-.day-column {
-  flex: 1;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: end;
-  align-items: center;
-  gap: 7px;
-}
-.bar-area {
-  height: 85px;
-  width: 100%;
-  display: flex;
-  align-items: end;
-  justify-content: center;
-}
-.day-bar {
-  width: 19px;
-  max-width: 100%;
-  min-height: 3px;
-  background: #819681;
-  border-radius: 6px 6px 2px 2px;
-}
-.day-bar.today { background: #526e58; }
-.day-label, .day-count { color: #849087; font-size: 10px; }
-.hint { color: #98a198; font-size: 11px; margin-top: 9px; }
-/* PINNWAND */
-.board-intro {
+.subtitle {
   color: #849087;
-  font-size: 12px;
-  line-height: 1.5;
-  margin: -5px 0 15px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 5px;
 }
-.board-add {
+h1 {
+  font-size: 25px;
+  letter-spacing: -1px;
+  margin: 12px 0 8px;
+}
+.intro {
+  color: #849087;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 22px;
+}
+.add-button {
   width: 100%;
   border: 0;
   background: #526e58;
   color: white;
-  border-radius: 12px;
-  padding: 14px;
+  border-radius: 13px;
+  padding: 15px;
   font: inherit;
   font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 15px;
+  font-weight: 650;
+  margin-bottom: 18px;
 }
 .board {
   position: relative;
   width: 100%;
-  min-height: 450px;
-  overflow: visible;
-  border-radius: 14px;
+  min-height: 500px;
+  border-radius: 15px;
   background-image: radial-gradient(#d9ddd4 1px, transparent 1px);
   background-size: 17px 17px;
 }
 .tile {
   position: absolute;
   border-radius: 16px;
-  padding: 12px;
+  padding: 11px;
   display: flex;
   flex-direction: column;
   box-shadow: 0 4px 15px #293d3212;
-  overflow: hidden;
   border: 1px solid #0000000a;
+  overflow: hidden;
 }
 .tile-head {
   display: flex;
   align-items: center;
   gap: 5px;
   min-height: 30px;
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 .tile-name {
   font-size: 13px;
@@ -199,7 +85,7 @@ button.addbtn {
 }
 .tile-button {
   border: 0;
-  background: #ffffff80;
+  background: #ffffff99;
   color: #45554a;
   border-radius: 7px;
   min-width: 27px;
@@ -219,7 +105,7 @@ button.addbtn {
   width: 25px;
   height: 25px;
   padding: 0;
-  border: 2px solid #ffffff;
+  border: 2px solid white;
   border-radius: 50%;
   background: transparent;
   overflow: hidden;
@@ -227,22 +113,76 @@ button.addbtn {
 }
 .color-picker::-webkit-color-swatch-wrapper { padding: 0; }
 .color-picker::-webkit-color-swatch { border: 0; border-radius: 50%; }
-.tile-text {
+.list-area {
   flex: 1;
-  min-height: 50px;
-  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 5px;
+}
+.list-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-bottom: 9px;
+}
+.list-check {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 2px 0 0;
+  accent-color: #526e58;
+}
+.list-text {
+  flex: 1;
+  min-width: 0;
   border: 0;
-  outline: none;
-  resize: none;
-  padding: 4px 2px;
+  outline: 0;
+  padding: 1px 0;
   background: transparent;
   color: #293d32;
-  font-family: inherit;
+  font: inherit;
   font-size: 13px;
-  line-height: 1.5;
-  touch-action: pan-y;
+  line-height: 1.45;
 }
-.tile-text::placeholder { color: #53645799; }
+.list-text.done {
+  text-decoration: line-through;
+  color: #7d897f;
+}
+.list-delete {
+  border: 0;
+  background: transparent;
+  color: #7e8a7f;
+  font-size: 17px;
+  padding: 0 3px;
+}
+.add-entry {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+.entry-input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #ffffffa8;
+  background: #ffffff75;
+  border-radius: 9px;
+  padding: 9px;
+  font: inherit;
+  font-size: 12px;
+  color: #293d32;
+  outline: none;
+}
+.entry-input::placeholder { color: #536457a0; }
+.entry-button {
+  border: 0;
+  border-radius: 9px;
+  background: #ffffffa8;
+  color: #45554a;
+  min-width: 34px;
+  font-size: 19px;
+}
 .resize-handle {
   position: absolute;
   width: 29px;
@@ -250,7 +190,7 @@ button.addbtn {
   right: 0;
   bottom: 0;
   border-radius: 10px 0 0 0;
-  background: #ffffffa8;
+  background: #ffffffb8;
   color: #45554a;
   display: flex;
   align-items: center;
@@ -260,85 +200,38 @@ button.addbtn {
   touch-action: none;
   user-select: none;
 }
-.board-empty {
+.empty {
   color: #98a198;
   font-size: 13px;
   text-align: center;
-  padding: 35px 15px;
+  padding: 45px 15px;
+  line-height: 1.5;
 }
 footer {
   text-align: center;
   color: #a0a79e;
   font-size: 12px;
-  padding: 18px;
+  padding: 25px 10px;
 }
-button { cursor: pointer; }
 </style>
 </head>
 <body>
 <header>
   <div class="logo">KlarTag.</div>
-  <div class="subtitle">DEIN TAG. DEIN ÜBERBLICK.</div>
+  <div class="subtitle">DEIN TAG. DEINE GEDANKEN.</div>
 </header>
-<p class="date" id="date"></p>
-<h1>Guten Tag! 👋<br>Was möchtest du heute schaffen?</h1>
-<section class="card">
-  <h2>Deine drei wichtigsten Dinge
-    <span class="counter" id="counter">0 / 3</span>
-  </h2>
-  <div id="tasks"></div>
-  <div class="add">
-    <input id="taskInput" type="text" placeholder="Neue Aufgabe ...">
-    <button class="addbtn" onclick="addTask()">+</button>
-  </div>
-</section>
-<section class="card">
-  <h2>🌱 Mein Fortschritt</h2>
-  <div class="progress-stats">
-    <div class="stat">
-      <strong id="todayCount">0 / 0</strong>
-      <span>Heute erledigt</span>
-    </div>
-    <div class="stat">
-      <strong id="totalCount">0</strong>
-      <span>Insgesamt erledigt</span>
-    </div>
-  </div>
-  <div class="progress-label" id="progressLabel">Dein Tagesfortschritt · 0 %</div>
-  <div class="progress-track">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
-  <p class="hint" id="successMessage">Jeder kleine Schritt zählt. 🌿</p>
-</section>
-<section class="card">
-  <h2>📅 Deine letzten 7 Tage</h2>
-  <div class="week-chart" id="weekChart"></div>
-  <div class="hint">Hier siehst du, wie viele Aufgaben du täglich abgehakt hast.</div>
-</section>
-<section class="card">
-  <h2>💭 Meine Gedanken</h2>
-  <p class="board-intro">
-    Deine persönliche Pinnwand. Schreibe direkt in die Kacheln,
-    verschiebe sie und passe ihre Größe an.
-  </p>
-  <button class="board-add" onclick="addCategory()">＋ Neue Kachel erstellen</button>
-  <div class="board" id="board"></div>
-  <div class="hint">Deine Gedanken werden automatisch und privat auf deinem Gerät gespeichert.</div>
-</section>
-<footer>Ein bisschen mehr Klarheit. Jeden Tag. 🌿</footer>
+<h1>Meine Pinnwand</h1>
+<p class="intro">
+  Halte deine Gedanken fest. Sortiere deine Kacheln so,
+  wie es für dich passt.
+</p>
+<button class="add-button" onclick="addCategory()">
+  ＋ Neue Kachel erstellen
+</button>
+<div class="board" id="board"></div>
+<footer>Ein bisschen mehr Klarheit. 🌿</footer>
 <script>
 const $ = id => document.getElementById(id);
-let tasks = JSON.parse(localStorage.getItem("klarTasks") || "[]");
-let history = JSON.parse(localStorage.getItem("klarHistory") || "{}");
-const defaultCategories = [
-  "💡 Ideen",
-  "🏡 Privat",
-  "💼 Arbeit",
-  "🛒 Einkaufen",
-  "📌 Erledigen",
-  "❤️ Wünsche",
-  "✨ Sonstiges"
-];
 const colors = [
   "#F5DCCB",
   "#F4E8B8",
@@ -349,234 +242,201 @@ const colors = [
   "#F2DDE0",
   "#E9E5D9"
 ];
-let thoughts = JSON.parse(localStorage.getItem("klarThoughts") || "[]");
-let storedCategories = JSON.parse(
-  localStorage.getItem("klarCategories") ||
-  JSON.stringify(defaultCategories)
+let stored = JSON.parse(
+  localStorage.getItem("klarCategories") || "null"
 );
-/* Alte Kategorien und Gedanken übernehmen */
-function initialPosition(index) {
-  const column = index % 2;
-  const row = Math.floor(index / 2);
+let oldThoughts = JSON.parse(
+  localStorage.getItem("klarThoughts") || "[]"
+);
+const oldNote = localStorage.getItem("klarNotes") || "";
+function makePosition(index) {
   return {
-    x: column === 0 ? 2 : 51,
-    y: 10 + row * 225,
+    x: index % 2 === 0 ? 2 : 51,
+    y: 12 + Math.floor(index / 2) * 225,
     w: 47,
     h: 205
   };
 }
-let categories = storedCategories.map((item, index) => {
-  const oldPosition = initialPosition(index);
-  if (typeof item === "string") {
-    const oldThoughts = thoughts
-      .filter(t => t.category === item)
-      .map(t => t.text)
-      .filter(Boolean);
-    return {
-      name: item,
-      color: colors[index % colors.length],
-      content: oldThoughts.join("\n\n"),
-      ...oldPosition
-    };
-  }
-  return {
-    name: item.name || "Neue Kachel",
-    color: item.color || colors[index % colors.length],
-    content: item.content || "",
-    x: Number.isFinite(item.x) ? item.x : oldPosition.x,
-    y: Number.isFinite(item.y) ? item.y : oldPosition.y,
-    w: Number.isFinite(item.w) ? item.w : oldPosition.w,
-    h: Number.isFinite(item.h) ? item.h : oldPosition.h
-  };
-});
-/* Gedanken aus Kategorien übernehmen, die nicht mehr existieren */
-thoughts.forEach(thought => {
-  if (!categories.some(c => c.name === thought.category)) {
-    const pos = initialPosition(categories.length);
-    categories.push({
-      name: thought.category || "Sonstiges",
-      color: colors[categories.length % colors.length],
-      content: thought.text || "",
-      ...pos
+function convertOldData() {
+  let result = [];
+  if (Array.isArray(stored)) {
+    result = stored.map((item, index) => {
+      const pos = makePosition(index);
+      if (typeof item === "string") {
+        const texts = oldThoughts
+          .filter(t => t.category === item)
+          .map(t => t.text)
+          .filter(Boolean);
+        return {
+          name: item,
+          color: colors[index % colors.length],
+          items: texts.flatMap(text =>
+            text.split("\n").filter(line => line.trim())
+              .map(line => ({ text: line, done: false }))
+          ),
+          ...pos
+        };
+      }
+      let items = Array.isArray(item.items) ? item.items : [];
+      if (!items.length && item.content) {
+        items = item.content
+          .split("\n")
+          .filter(line => line.trim())
+          .map(line => ({ text: line, done: false }));
+      }
+      return {
+        name: item.name || "Meine Kachel",
+        color: item.color || colors[index % colors.length],
+        items: items.map(entry => ({
+          text: entry.text || "",
+          done: !!entry.done
+        })),
+        x: Number.isFinite(item.x) ? item.x : pos.x,
+        y: Number.isFinite(item.y) ? item.y : pos.y,
+        w: Number.isFinite(item.w) ? item.w : pos.w,
+        h: Number.isFinite(item.h) ? item.h : pos.h
+      };
     });
   }
-});
-/* Alte Gedankenstruktur wird nicht mehr benötigt.
-   Die Inhalte liegen jetzt direkt in den Kacheln. */
-if (thoughts.length) {
-  thoughts = [];
-  localStorage.setItem("klarThoughts", JSON.stringify(thoughts));
+  if (!result.length) {
+    result = [
+      {
+        name: "Ideen",
+        color: colors[0],
+        items: [],
+        ...makePosition(0)
+      },
+      {
+        name: "Privat",
+        color: colors[2],
+        items: [],
+        ...makePosition(1)
+      },
+      {
+        name: "Arbeit",
+        color: colors[4],
+        items: [],
+        ...makePosition(2)
+      }
+    ];
+  }
+  oldThoughts.forEach(thought => {
+    const target = result.find(c => c.name === thought.category)
+      || result[0];
+    if (thought.text && !target.items.some(i => i.text === thought.text)) {
+      thought.text.split("\n").filter(line => line.trim()).forEach(line => {
+        target.items.push({ text: line, done: false });
+      });
+    }
+  });
+  if (oldNote.trim() && !result[0].items.some(i => i.text === oldNote.trim())) {
+    result[0].items.push({ text: oldNote.trim(), done: false });
+  }
+  return result;
 }
-function saveTasks() {
-  localStorage.setItem("klarTasks", JSON.stringify(tasks));
-}
-function saveHistory() {
-  localStorage.setItem("klarHistory", JSON.stringify(history));
-}
-function saveCategories() {
+let categories = convertOldData();
+function save() {
   localStorage.setItem("klarCategories", JSON.stringify(categories));
 }
-saveCategories();
-function dateKey(date) {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+save();
+/* GEOMETRIE */
+function overlaps(a, b) {
+  const boardWidth = $("board").clientWidth;
+  const ax = a.x / 100 * boardWidth;
+  const aw = a.w / 100 * boardWidth;
+  const bx = b.x / 100 * boardWidth;
+  const bw = b.w / 100 * boardWidth;
+  const gap = 8;
+  return (
+    ax < bx + bw + gap &&
+    ax + aw + gap > bx &&
+    a.y < b.y + b.h + gap &&
+    a.y + a.h + gap > b.y
+  );
 }
-function todayKey() {
-  return dateKey(new Date());
-}
-/* AUFGABEN */
-function render() {
-  $("tasks").innerHTML = "";
-  tasks.forEach((task, index) => {
-    const row = document.createElement("div");
-    row.className = "task" + (task.done ? " done" : "");
-    const check = document.createElement("input");
-    check.type = "checkbox";
-    check.checked = task.done;
-    check.addEventListener("change", () => {
-      tasks[index].done = check.checked;
-      if (check.checked) {
-        const key = todayKey();
-        history[key] = (history[key] || 0) + 1;
-        saveHistory();
+/* Bei einer Kollision wird die andere Kachel nach unten geschoben. */
+function pushOverlaps(moved, visited = new Set()) {
+  if (visited.has(moved)) return;
+  visited.add(moved);
+  let changed = true;
+  let safety = 0;
+  while (changed && safety < 100) {
+    changed = false;
+    safety++;
+    categories.forEach(other => {
+      if (other === moved || visited.has(other)) return;
+      if (overlaps(moved, other)) {
+        other.y = moved.y + moved.h + 12;
+        changed = true;
+        pushOverlaps(other, visited);
       }
-      saveTasks();
-      render();
-    });
-    const label = document.createElement("span");
-    label.textContent = task.text;
-    const del = document.createElement("button");
-    del.className = "delete";
-    del.textContent = "×";
-    del.setAttribute("aria-label", "Aufgabe löschen");
-    del.addEventListener("click", () => {
-      tasks.splice(index, 1);
-      saveTasks();
-      render();
-    });
-    row.append(check, label, del);
-    $("tasks").appendChild(row);
-  });
-  const completed = tasks.filter(t => t.done).length;
-  $("counter").textContent = completed + " / " + tasks.length;
-  updateProgress();
-}
-function updateProgress() {
-  const completed = tasks.filter(t => t.done).length;
-  const total = tasks.length;
-  const percent = total ? Math.round(completed / total * 100) : 0;
-  $("todayCount").textContent = completed + " / " + total;
-  $("totalCount").textContent = Object.values(history)
-    .reduce((sum, value) => sum + value, 0);
-  $("progressLabel").textContent = "Dein Tagesfortschritt · " + percent + " %";
-  $("progressFill").style.width = percent + "%";
-  if (total > 0 && completed === total) {
-    $("successMessage").textContent =
-      "🎉 Großartig! Du hast alle deine Aufgaben geschafft!";
-  } else if (completed > 0) {
-    $("successMessage").textContent =
-      "Weiter so! Du bist auf einem guten Weg. 🌿";
-  } else {
-    $("successMessage").textContent = "Jeder kleine Schritt zählt. 🌿";
-  }
-  updateWeek();
-}
-function updateWeek() {
-  const chart = $("weekChart");
-  chart.innerHTML = "";
-  const days = [];
-  const today = new Date();
-  for (let i = 6; i >= 0; i--) {
-    const date = new Date(today);
-    date.setDate(today.getDate() - i);
-    const key = dateKey(date);
-    days.push({
-      label: new Intl.DateTimeFormat("de-DE", {
-        weekday: "short"
-      }).format(date),
-      count: history[key] || 0,
-      today: i === 0
     });
   }
-  const max = Math.max(1, ...days.map(day => day.count));
-  days.forEach(day => {
-    const column = document.createElement("div");
-    column.className = "day-column";
-    const count = document.createElement("span");
-    count.className = "day-count";
-    count.textContent = day.count;
-    const area = document.createElement("div");
-    area.className = "bar-area";
-    const bar = document.createElement("div");
-    bar.className = "day-bar" + (day.today ? " today" : "");
-    bar.style.height = Math.max(3, day.count / max * 85) + "px";
-    const label = document.createElement("span");
-    label.className = "day-label";
-    label.textContent = day.label;
-    area.appendChild(bar);
-    column.append(count, area, label);
-    chart.appendChild(column);
+}
+/* Vorhandene Kacheln beim Laden ebenfalls entzerren. */
+function settleAll() {
+  const ordered = [...categories].sort((a, b) => a.y - b.y);
+  ordered.forEach((tile, index) => {
+    let safety = 0;
+    let collision = true;
+    while (collision && safety < 100) {
+      collision = false;
+      safety++;
+      for (let i = 0; i < index; i++) {
+        const other = ordered[i];
+        if (overlaps(tile, other)) {
+          tile.y = other.y + other.h + 12;
+          collision = true;
+        }
+      }
+    }
   });
 }
-function addTask() {
-  const field = $("taskInput");
-  const text = field.value.trim();
-  if (!text) return;
-  if (tasks.length >= 3) {
-    alert("Bitte erledige oder lösche zuerst eine Aufgabe.");
-    return;
-  }
-  tasks.push({text, done: false});
-  field.value = "";
-  saveTasks();
-  render();
+function updateBoardHeight() {
+  const bottom = categories.length
+    ? Math.max(...categories.map(c => c.y + c.h))
+    : 450;
+  $("board").style.height = Math.max(500, bottom + 25) + "px";
 }
-$("taskInput").addEventListener("keydown", e => {
-  if (e.key === "Enter") addTask();
-});
-/* PINNWAND */
+function applyGeometry(tile, category) {
+  tile.style.left = category.x + "%";
+  tile.style.top = category.y + "px";
+  tile.style.width = category.w + "%";
+  tile.style.height = category.h + "px";
+}
+/* KACHELN ERSTELLEN */
 function addCategory() {
   const name = prompt("Wie soll deine neue Kachel heißen?");
   if (!name || !name.trim()) return;
   const cleanName = name.trim();
-  if (categories.some(c => c.name.toLowerCase() === cleanName.toLowerCase())) {
+  if (categories.some(c =>
+    c.name.toLowerCase() === cleanName.toLowerCase()
+  )) {
     alert("Diese Kachel gibt es bereits.");
     return;
   }
-  const picker = document.createElement("input");
-  picker.type = "color";
-  picker.value = colors[categories.length % colors.length];
-  picker.style.position = "fixed";
-  picker.style.left = "-100px";
-  document.body.appendChild(picker);
-  picker.addEventListener("change", () => {
-    const maxY = categories.length
-      ? Math.max(...categories.map(c => c.y + c.h))
-      : 10;
-    const column = categories.length % 2;
-    categories.push({
-      name: cleanName,
-      color: picker.value,
-      content: "",
-      x: column === 0 ? 2 : 51,
-      y: column === 0 ? maxY + 15 : maxY + 15,
-      w: 47,
-      h: 205
-    });
-    saveCategories();
-    picker.remove();
-    renderBoard();
-  }, { once: true });
-  picker.addEventListener("cancel", () => picker.remove());
-  picker.click();
+  const maxY = categories.length
+    ? Math.max(...categories.map(c => c.y + c.h)) + 15
+    : 12;
+  const category = {
+    name: cleanName,
+    color: colors[categories.length % colors.length],
+    items: [],
+    x: 2,
+    y: maxY,
+    w: 47,
+    h: 205
+  };
+  categories.push(category);
+  save();
+  renderBoard();
 }
+/* KACHELN BEARBEITEN */
 function renameCategory(index) {
   const category = categories[index];
-  const newName = prompt("Neuer Name für die Kachel:", category.name);
-  if (!newName || !newName.trim()) return;
-  const cleanName = newName.trim();
+  const name = prompt("Neuer Name:", category.name);
+  if (!name || !name.trim()) return;
+  const cleanName = name.trim();
   if (categories.some((c, i) =>
     i !== index && c.name.toLowerCase() === cleanName.toLowerCase()
   )) {
@@ -584,7 +444,7 @@ function renameCategory(index) {
     return;
   }
   category.name = cleanName;
-  saveCategories();
+  save();
   renderBoard();
 }
 function deleteCategory(index) {
@@ -593,71 +453,69 @@ function deleteCategory(index) {
     return;
   }
   const category = categories[index];
-  if (!confirm(
-    "Kachel „" + category.name +
-    "“ wirklich löschen? Der Inhalt wird in eine andere Kachel verschoben."
-  )) return;
-  const replacementIndex = index === 0 ? 1 : 0;
-  const replacement = categories[replacementIndex];
-  if (category.content.trim()) {
-    replacement.content +=
-      (replacement.content.trim() ? "\n\n" : "") +
-      category.content;
+  if (!confirm("Kachel „" + category.name + "“ wirklich löschen? Die Einträge werden in eine andere Kachel verschoben.")) {
+    return;
   }
+  const target = categories[index === 0 ? 1 : 0];
+  target.items.push(...category.items);
   categories.splice(index, 1);
-  saveCategories();
+  settleAll();
+  save();
   renderBoard();
 }
-function updateBoardHeight() {
-  const board = $("board");
-  const bottom = categories.length
-    ? Math.max(...categories.map(c => c.y + c.h))
-    : 450;
-  board.style.height = Math.max(450, bottom + 25) + "px";
+/* EINTRÄGE */
+function addEntry(category, input) {
+  const text = input.value.trim();
+  if (!text) return;
+  category.items.push({ text, done: false });
+  save();
+  renderBoard();
 }
-function applyTileGeometry(tile, category) {
-  tile.style.left = category.x + "%";
-  tile.style.top = category.y + "px";
-  tile.style.width = category.w + "%";
-  tile.style.height = category.h + "px";
+function deleteEntry(category, index) {
+  category.items.splice(index, 1);
+  save();
+  renderBoard();
 }
+function toggleEntry(category, index, checked) {
+  category.items[index].done = checked;
+  save();
+}
+/* PINNWAND ZEICHNEN */
 function renderBoard() {
   const board = $("board");
   board.innerHTML = "";
   if (!categories.length) {
     const empty = document.createElement("div");
-    empty.className = "board-empty";
-    empty.textContent = "Deine Pinnwand ist noch leer. Erstelle deine erste Kachel!";
+    empty.className = "empty";
+    empty.textContent = "Deine Pinnwand ist leer. Erstelle deine erste Kachel!";
     board.appendChild(empty);
-    board.style.height = "450px";
+    board.style.height = "500px";
     return;
   }
   categories.forEach((category, index) => {
     const tile = document.createElement("div");
     tile.className = "tile";
-    tile.dataset.index = index;
     tile.style.backgroundColor = category.color;
-    applyTileGeometry(tile, category);
+    applyGeometry(tile, category);
     const head = document.createElement("div");
     head.className = "tile-head";
     const move = document.createElement("button");
     move.className = "tile-button move-handle";
     move.textContent = "⠿";
-    move.title = "Kachel verschieben";
+    move.title = "Verschieben";
     move.setAttribute("aria-label", "Kachel verschieben");
-    const name = document.createElement("div");
-    name.className = "tile-name";
-    name.textContent = category.name;
+    const title = document.createElement("div");
+    title.className = "tile-name";
+    title.textContent = category.name;
     const color = document.createElement("input");
     color.type = "color";
     color.className = "color-picker";
     color.value = category.color;
     color.title = "Farbe ändern";
-    color.setAttribute("aria-label", "Kachelfarbe ändern");
     color.addEventListener("input", () => {
       category.color = color.value;
       tile.style.backgroundColor = color.value;
-      saveCategories();
+      save();
     });
     const rename = document.createElement("button");
     rename.className = "tile-button";
@@ -667,38 +525,72 @@ function renderBoard() {
     const remove = document.createElement("button");
     remove.className = "tile-button";
     remove.textContent = "×";
-    remove.title = "Kachel löschen";
+    remove.title = "Löschen";
     remove.addEventListener("click", () => deleteCategory(index));
-    head.append(move, name, color, rename, remove);
-    const textarea = document.createElement("textarea");
-    textarea.className = "tile-text";
-    textarea.placeholder = "Schreibe hier deinen Gedanken ...";
-    textarea.value = category.content;
-    textarea.addEventListener("input", () => {
-      category.content = textarea.value;
-      saveCategories();
+    head.append(move, title, color, rename, remove);
+    const list = document.createElement("div");
+    list.className = "list-area";
+    category.items.forEach((entry, itemIndex) => {
+      const row = document.createElement("div");
+      row.className = "list-row";
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.className = "list-check";
+      check.checked = entry.done;
+      check.addEventListener("change", () => {
+        toggleEntry(category, itemIndex, check.checked);
+        text.classList.toggle("done", check.checked);
+      });
+      const text = document.createElement("input");
+      text.type = "text";
+      text.className = "list-text" + (entry.done ? " done" : "");
+      text.value = entry.text;
+      text.placeholder = "Eintrag ...";
+      text.addEventListener("change", () => {
+        category.items[itemIndex].text = text.value;
+        save();
+      });
+      const del = document.createElement("button");
+      del.className = "list-delete";
+      del.textContent = "×";
+      del.setAttribute("aria-label", "Eintrag löschen");
+      del.addEventListener("click", () => deleteEntry(category, itemIndex));
+      row.append(check, text, del);
+      list.appendChild(row);
     });
+    const add = document.createElement("form");
+    add.className = "add-entry";
+    const input = document.createElement("input");
+    input.className = "entry-input";
+    input.type = "text";
+    input.placeholder = "+ Neuer Eintrag";
+    const button = document.createElement("button");
+    button.className = "entry-button";
+    button.type = "submit";
+    button.textContent = "+";
+    add.addEventListener("submit", e => {
+      e.preventDefault();
+      addEntry(category, input);
+    });
+    add.append(input, button);
     const resize = document.createElement("div");
     resize.className = "resize-handle";
     resize.textContent = "↘";
     resize.title = "Größe verändern";
-    head.addEventListener("click", e => {
-      if (e.target === head) return;
-    });
-    tile.append(head, textarea, resize);
+    tile.append(head, list, add, resize);
     board.appendChild(tile);
     enableMove(move, tile, category);
     enableResize(resize, tile, category);
   });
   updateBoardHeight();
 }
-/* KACHELN MIT DEM FINGER VERSCHIEBEN */
+/* VERSCHIEBEN */
 function enableMove(handle, tile, category) {
+  let active = false;
   let startX = 0;
   let startY = 0;
   let originalX = 0;
   let originalY = 0;
-  let active = false;
   handle.addEventListener("pointerdown", e => {
     e.preventDefault();
     active = true;
@@ -706,36 +598,38 @@ function enableMove(handle, tile, category) {
     startY = e.clientY;
     originalX = category.x;
     originalY = category.y;
-    tile.style.zIndex = "10";
+    tile.style.zIndex = "20";
     handle.setPointerCapture(e.pointerId);
   });
   handle.addEventListener("pointermove", e => {
     if (!active) return;
-    const boardWidth = $("board").clientWidth;
-    const dx = (e.clientX - startX) / boardWidth * 100;
+    const width = $("board").clientWidth;
+    const dx = (e.clientX - startX) / width * 100;
     const dy = e.clientY - startY;
     category.x = Math.max(0, Math.min(100 - category.w, originalX + dx));
     category.y = Math.max(0, originalY + dy);
-    applyTileGeometry(tile, category);
-    updateBoardHeight();
+    applyGeometry(tile, category);
+    pushOverlaps(category);
+    renderPositions();
   });
-  function stopMove() {
+  function stop() {
     if (!active) return;
     active = false;
     tile.style.zIndex = "";
-    saveCategories();
-    updateBoardHeight();
+    settleAll();
+    save();
+    renderBoard();
   }
-  handle.addEventListener("pointerup", stopMove);
-  handle.addEventListener("pointercancel", stopMove);
+  handle.addEventListener("pointerup", stop);
+  handle.addEventListener("pointercancel", stop);
 }
-/* KACHELN FREI VERGRÖSSERN UND VERKLEINERN */
+/* GRÖSSE ÄNDERN */
 function enableResize(handle, tile, category) {
+  let active = false;
   let startX = 0;
   let startY = 0;
   let originalW = 0;
   let originalH = 0;
-  let active = false;
   handle.addEventListener("pointerdown", e => {
     e.preventDefault();
     e.stopPropagation();
@@ -744,41 +638,46 @@ function enableResize(handle, tile, category) {
     startY = e.clientY;
     originalW = category.w;
     originalH = category.h;
-    tile.style.zIndex = "10";
+    tile.style.zIndex = "20";
     handle.setPointerCapture(e.pointerId);
   });
   handle.addEventListener("pointermove", e => {
     if (!active) return;
-    const boardWidth = $("board").clientWidth;
-    const dx = (e.clientX - startX) / boardWidth * 100;
+    const width = $("board").clientWidth;
+    const dx = (e.clientX - startX) / width * 100;
     const dy = e.clientY - startY;
     category.w = Math.max(
       35,
       Math.min(100 - category.x, originalW + dx)
     );
     category.h = Math.max(150, originalH + dy);
-    applyTileGeometry(tile, category);
-    updateBoardHeight();
+    applyGeometry(tile, category);
+    pushOverlaps(category);
+    renderPositions();
   });
-  function stopResize() {
+  function stop() {
     if (!active) return;
     active = false;
     tile.style.zIndex = "";
-    saveCategories();
-    updateBoardHeight();
+    settleAll();
+    save();
+    renderBoard();
   }
-  handle.addEventListener("pointerup", stopResize);
-  handle.addEventListener("pointercancel", stopResize);
+  handle.addEventListener("pointerup", stop);
+  handle.addEventListener("pointercancel", stop);
 }
-/* DATUM */
-$("date").textContent = new Intl.DateTimeFormat("de-DE", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  year: "numeric"
-}).format(new Date());
+/* Positionen während des Ziehens aktualisieren */
+function renderPositions() {
+  document.querySelectorAll(".tile").forEach(tile => {
+    const category = categories[Number(tile.dataset.index)];
+    if (category) applyGeometry(tile, category);
+  });
+  updateBoardHeight();
+}
+/* START */
+settleAll();
+save();
 renderBoard();
-render();
 </script>
 </body>
 </html>
