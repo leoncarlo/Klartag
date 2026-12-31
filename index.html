@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4ee">
+<title>KlarTag</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 28px 20px;
+  background: #f5f4ee;
+  color: #293d32;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+header { margin: 15px 0 30px; }
+.logo { font-size: 30px; font-weight: 800; letter-spacing: -1.5px; }
+.subtitle { color: #849087; font-size: 10px; letter-spacing: 2px; margin-top: 5px; }
+h1 { font-size: 29px; line-height: 1.2; margin: 12px 0; letter-spacing: -1px; }
+.date { color: #879087; font-size: 14px; }
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 17px;
+  box-shadow: 0 4px 18px #293d3209;
+}
+.card h2 { font-size: 17px; margin: 0 0 17px; }
+.counter { float: right; color: #829384; font-size: 12px; }
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid #f0f0eb;
+}
+.task:last-child { border: 0; }
+.task input { accent-color: #69836e; width: 19px; height: 19px; }
+.task.done span { text-decoration: line-through; color: #a4aca5; }
+.task span { flex: 1; font-size: 14px; overflow-wrap: anywhere; }
+.delete {
+  border: 0; background: transparent; color: #a3aaa3;
+  font-size: 19px; padding: 4px 8px;
+}
+.add {
+  display: flex; gap: 8px; margin-top: 14px;
+}
+input[type="text"], textarea {
+  width: 100%; border: 1px solid #e8ebe4;
+  border-radius: 11px; padding: 13px;
+  font: inherit; font-size: 14px; outline: none;
+  background: #fbfbf8; color: #293d32;
+}
+input:focus, textarea:focus { border-color: #8ca18d; }
+button.addbtn {
+  border: 0; background: #526e58; color: white;
+  border-radius: 11px; padding: 0 17px;
+  font-size: 21px;
+}
+textarea { min-height: 125px; resize: vertical; }
+.hint { color: #98a198; font-size: 11px; margin-top: 9px; }
+footer { text-align: center; color: #a0a79e; font-size: 12px; padding: 18px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">KlarTag.</div>
+  <div class="subtitle">DEIN TAG. DEIN ÜBERBLICK.</div>
+</header>
+
+<p class="date" id="date"></p>
+<h1>Guten Tag! 👋<br>Was möchtest du heute schaffen?</h1>
+
+<section class="card">
+  <h2>Deine drei wichtigsten Dinge
+    <span class="counter" id="counter">0 / 3</span>
+  </h2>
+  <div id="tasks"></div>
+  <div class="add">
+    <input id="taskInput" type="text"
+      placeholder="Neue Aufgabe ...">
+    <button class="addbtn" onclick="addTask()">+</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>💭 Schnell notiert</h2>
+  <textarea id="notes"
+    placeholder="Was geht dir gerade durch den Kopf?"></textarea>
+  <div class="hint">Deine Gedanken werden automatisch gespeichert.</div>
+</section>
+
+<footer>Ein bisschen mehr Klarheit. Jeden Tag. 🌿</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let tasks = JSON.parse(localStorage.getItem("klarTasks") || "[]");
+
+function save() {
+  localStorage.setItem("klarTasks", JSON.stringify(tasks));
+}
+
+function render() {
+  $("tasks").innerHTML = "";
+  tasks.forEach((task, index) => {
+    const row = document.createElement("div");
+    row.className = "task" + (task.done ? " done" : "");
+
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = task.done;
+    check.addEventListener("change", () => {
+      tasks[index].done = check.checked;
+      save();
+      render();
+    });
+
+    const label = document.createElement("span");
+    label.textContent = task.text;
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "×";
+    del.setAttribute("aria-label", "Aufgabe löschen");
+    del.addEventListener("click", () => {
+      tasks.splice(index, 1);
+      save();
+      render();
+    });
+
+    row.append(check, label, del);
+    $("tasks").appendChild(row);
+  });
+
+  $("counter").textContent =
+    tasks.filter(t => t.done).length + " / " + tasks.length;
+}
+
+function addTask() {
+  const field = $("taskInput");
+  const text = field.value.trim();
+
+  if (!text) return;
+  if (tasks.length >= 3) {
+    alert("Bitte erledige oder lösche zuerst eine Aufgabe.");
+    return;
+  }
+
+  tasks.push({text, done: false});
+  field.value = "";
+  save();
+  render();
+}
+
+$("taskInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") addTask();
+});
+
+$("notes").value = localStorage.getItem("klarNotes") || "";
+$("notes").addEventListener("input", () => {
+  localStorage.setItem("klarNotes", $("notes").value);
+});
+
+$("date").textContent = new Intl.DateTimeFormat("de-DE", {
+  weekday: "long", day: "numeric", month: "long", year: "numeric"
+}).format(new Date());
+
+render();
+</script>
+</body>
+</html>
