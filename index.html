@@ -44,96 +44,117 @@ h1 { font-size: 29px; line-height: 1.2; margin: 12px 0; letter-spacing: -1px; }
   font-size: 19px; padding: 4px 8px;
 }
 .add { display: flex; gap: 8px; margin-top: 14px; }
-input[type="text"], textarea {
-  width: 100%; border: 1px solid #e8ebe4;
-  border-radius: 11px; padding: 13px;
-  font: inherit; font-size: 14px; outline: none;
-  background: #fbfbf8; color: #293d32;
+input[type="text"], textarea, select {
+  width: 100%;
+  border: 1px solid #e8ebe4;
+  border-radius: 11px;
+  padding: 13px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  background: #fbfbf8;
+  color: #293d32;
 }
-input:focus, textarea:focus { border-color: #8ca18d; }
+input:focus, textarea:focus, select:focus {
+  border-color: #8ca18d;
+}
 button.addbtn {
   border: 0; background: #526e58; color: white;
   border-radius: 11px; padding: 0 17px;
   font-size: 21px;
 }
-textarea { min-height: 125px; resize: vertical; }
-.hint { color: #98a198; font-size: 11px; margin-top: 9px; }
+textarea { min-height: 100px; resize: vertical; }
 .progress-number {
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -1px;
+  font-size: 30px; font-weight: 800; letter-spacing: -1px;
 }
 .progress-label { color: #849087; font-size: 12px; margin-top: 4px; }
 .progress-track {
-  height: 10px;
-  background: #e9eee7;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 12px;
+  height: 10px; background: #e9eee7;
+  border-radius: 20px; overflow: hidden; margin-top: 12px;
 }
 .progress-fill {
-  height: 100%;
-  width: 0%;
-  background: #819681;
-  border-radius: 20px;
-  transition: width .3s ease;
+  height: 100%; width: 0%; background: #819681;
+  border-radius: 20px; transition: width .3s ease;
 }
 .progress-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 20px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 20px;
 }
-.stat {
-  background: #f7f8f4;
-  border-radius: 14px;
-  padding: 14px;
-}
-.stat strong {
-  display: block;
-  font-size: 24px;
-  margin-bottom: 4px;
-}
+.stat { background: #f7f8f4; border-radius: 14px; padding: 14px; }
+.stat strong { display: block; font-size: 24px; margin-bottom: 4px; }
 .stat span { color: #849087; font-size: 11px; }
 .week-chart {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 8px;
-  height: 115px;
-  padding-top: 10px;
+  display: flex; align-items: end; justify-content: space-between;
+  gap: 8px; height: 115px; padding-top: 10px;
 }
 .day-column {
-  flex: 1;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: end;
-  align-items: center;
-  gap: 7px;
+  flex: 1; height: 100%; display: flex;
+  flex-direction: column; justify-content: end;
+  align-items: center; gap: 7px;
 }
 .bar-area {
-  height: 85px;
-  width: 100%;
-  display: flex;
-  align-items: end;
-  justify-content: center;
+  height: 85px; width: 100%; display: flex;
+  align-items: end; justify-content: center;
 }
 .day-bar {
-  width: 19px;
-  max-width: 100%;
-  min-height: 3px;
-  background: #819681;
-  border-radius: 6px 6px 2px 2px;
+  width: 19px; max-width: 100%; min-height: 3px;
+  background: #819681; border-radius: 6px 6px 2px 2px;
 }
 .day-bar.today { background: #526e58; }
-.day-label { color: #849087; font-size: 10px; }
-.day-count { color: #849087; font-size: 10px; }
+.day-label, .day-count { color: #849087; font-size: 10px; }
+.hint { color: #98a198; font-size: 11px; margin-top: 9px; }
+.note-form { display: flex; flex-direction: column; gap: 11px; }
+.note-save {
+  border: 0; background: #526e58; color: white;
+  border-radius: 11px; padding: 14px;
+  font: inherit; font-size: 14px; font-weight: 600;
+}
+.note-save:active { opacity: .8; }
+.category-title {
+  font-size: 14px; font-weight: 700;
+  display: flex; align-items: center; gap: 7px;
+}
+.category-count {
+  color: #849087; font-size: 11px; font-weight: 400;
+}
+.category-block {
+  border-top: 1px solid #eff0eb;
+  padding: 15px 0;
+}
+.category-block:first-child { border-top: 0; }
+.category-head {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 8px;
+}
+.category-actions { display: flex; gap: 5px; }
+.small-btn {
+  border: 0; background: #f2f4ef; color: #718174;
+  border-radius: 8px; padding: 7px 9px;
+  font-size: 11px;
+}
+.thought {
+  background: #f8f9f6; border-radius: 12px;
+  padding: 12px; margin-top: 9px;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.thought-text {
+  flex: 1; font-size: 13px; line-height: 1.5;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.thought-delete {
+  border: 0; background: transparent;
+  color: #a3aaa3; font-size: 18px; padding: 0 4px;
+}
+.empty { color: #98a198; font-size: 13px; padding: 12px 0; }
+.manage-categories {
+  border: 1px solid #e8ebe4; background: #fbfbf8;
+  color: #526e58; border-radius: 11px;
+  padding: 12px; width: 100%; font: inherit;
+  font-size: 13px; margin-top: 12px;
+}
 footer {
-  text-align: center;
-  color: #a0a79e;
-  font-size: 12px;
-  padding: 18px;
+  text-align: center; color: #a0a79e;
+  font-size: 12px; padding: 18px;
 }
 </style>
 </head>
@@ -178,15 +199,64 @@ footer {
   <div class="hint">Hier siehst du, wie viele Aufgaben du täglich abgehakt hast.</div>
 </section>
 <section class="card">
-  <h2>💭 Schnell notiert</h2>
-  <textarea id="notes" placeholder="Was geht dir gerade durch den Kopf?"></textarea>
-  <div class="hint">Deine Gedanken werden automatisch gespeichert.</div>
+  <h2>💭 Meine Gedanken</h2>
+  <div class="note-form">
+    <textarea id="thoughtInput" placeholder="Was geht dir gerade durch den Kopf?"></textarea>
+    <select id="categorySelect"></select>
+    <button class="note-save" onclick="addThought()">Gedanken speichern +</button>
+  </div>
+  <div class="hint">Deine Gedanken bleiben privat auf deinem Gerät gespeichert.</div>
+</section>
+<section class="card">
+  <h2>🗂️ Nach Kategorien</h2>
+  <div id="thoughtList"></div>
+  <button class="manage-categories" onclick="addCategory()">+ Neue Kategorie hinzufügen</button>
 </section>
 <footer>Ein bisschen mehr Klarheit. Jeden Tag. 🌿</footer>
 <script>
 const $ = id => document.getElementById(id);
 let tasks = JSON.parse(localStorage.getItem("klarTasks") || "[]");
 let history = JSON.parse(localStorage.getItem("klarHistory") || "{}");
+const defaultCategories = [
+  "💡 Ideen",
+  "🏡 Privat",
+  "💼 Arbeit",
+  "🛒 Einkaufen",
+  "📌 Erledigen",
+  "❤️ Wünsche",
+  "✨ Sonstiges"
+];
+let categories = JSON.parse(
+  localStorage.getItem("klarCategories") ||
+  JSON.stringify(defaultCategories)
+);
+let thoughts;
+if (localStorage.getItem("klarThoughts") === null) {
+  thoughts = [];
+  const oldNote = localStorage.getItem("klarNotes") || "";
+  if (oldNote.trim()) {
+    thoughts.push({
+      id: Date.now(),
+      text: oldNote.trim(),
+      category: "✨ Sonstiges"
+    });
+  }
+  localStorage.setItem("klarThoughts", JSON.stringify(thoughts));
+} else {
+  thoughts = JSON.parse(localStorage.getItem("klarThoughts"));
+}
+function saveTasks() {
+  localStorage.setItem("klarTasks", JSON.stringify(tasks));
+}
+function saveHistory() {
+  localStorage.setItem("klarHistory", JSON.stringify(history));
+}
+function saveThoughts() {
+  localStorage.setItem("klarThoughts", JSON.stringify(thoughts));
+}
+function saveCategories() {
+  localStorage.setItem("klarCategories", JSON.stringify(categories));
+}
 function dateKey(date) {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
@@ -195,12 +265,6 @@ function dateKey(date) {
 }
 function todayKey() {
   return dateKey(new Date());
-}
-function saveTasks() {
-  localStorage.setItem("klarTasks", JSON.stringify(tasks));
-}
-function saveHistory() {
-  localStorage.setItem("klarHistory", JSON.stringify(history));
 }
 function render() {
   $("tasks").innerHTML = "";
@@ -266,7 +330,6 @@ function updateWeek() {
     date.setDate(today.getDate() - i);
     const key = dateKey(date);
     days.push({
-      key,
       label: new Intl.DateTimeFormat("de-DE", {
         weekday: "short"
       }).format(date),
@@ -310,16 +373,148 @@ function addTask() {
 $("taskInput").addEventListener("keydown", e => {
   if (e.key === "Enter") addTask();
 });
-$("notes").value = localStorage.getItem("klarNotes") || "";
-$("notes").addEventListener("input", () => {
-  localStorage.setItem("klarNotes", $("notes").value);
-});
+function renderCategorySelect() {
+  const select = $("categorySelect");
+  select.innerHTML = "";
+  categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    select.appendChild(option);
+  });
+}
+function addThought() {
+  const field = $("thoughtInput");
+  const text = field.value.trim();
+  const category = $("categorySelect").value;
+  if (!text) {
+    alert("Schreibe zuerst einen Gedanken auf.");
+    return;
+  }
+  thoughts.unshift({
+    id: Date.now() + Math.random(),
+    text,
+    category
+  });
+  saveThoughts();
+  field.value = "";
+  renderThoughts();
+}
+function addCategory() {
+  const name = prompt("Wie soll deine neue Kategorie heißen?");
+  if (!name || !name.trim()) return;
+  const cleanName = name.trim();
+  if (categories.includes(cleanName)) {
+    alert("Diese Kategorie gibt es bereits.");
+    return;
+  }
+  categories.push(cleanName);
+  saveCategories();
+  renderCategorySelect();
+  renderThoughts();
+}
+function renameCategory(oldName) {
+  const newName = prompt("Neuer Name für die Kategorie:", oldName);
+  if (!newName || !newName.trim()) return;
+  const cleanName = newName.trim();
+  if (categories.includes(cleanName) && cleanName !== oldName) {
+    alert("Diese Kategorie gibt es bereits.");
+    return;
+  }
+  categories = categories.map(c => c === oldName ? cleanName : c);
+  thoughts.forEach(thought => {
+    if (thought.category === oldName) thought.category = cleanName;
+  });
+  saveCategories();
+  saveThoughts();
+  renderCategorySelect();
+  renderThoughts();
+}
+function deleteCategory(name) {
+  if (categories.length <= 1) {
+    alert("Du brauchst mindestens eine Kategorie.");
+    return;
+  }
+  if (!confirm("Kategorie „" + name + "“ wirklich löschen? Zugehörige Gedanken werden in eine andere Kategorie verschoben.")) {
+    return;
+  }
+  const replacement = categories.find(c => c !== name);
+  thoughts.forEach(thought => {
+    if (thought.category === name) thought.category = replacement;
+  });
+  categories = categories.filter(c => c !== name);
+  saveCategories();
+  saveThoughts();
+  renderCategorySelect();
+  renderThoughts();
+}
+function deleteThought(id) {
+  if (!confirm("Diesen Gedanken wirklich löschen?")) return;
+  thoughts = thoughts.filter(thought => thought.id !== id);
+  saveThoughts();
+  renderThoughts();
+}
+function renderThoughts() {
+  const list = $("thoughtList");
+  list.innerHTML = "";
+  categories.forEach(category => {
+    const entries = thoughts.filter(t => t.category === category);
+    const block = document.createElement("div");
+    block.className = "category-block";
+    const head = document.createElement("div");
+    head.className = "category-head";
+    const title = document.createElement("div");
+    title.className = "category-title";
+    title.textContent = category;
+    const count = document.createElement("span");
+    count.className = "category-count";
+    count.textContent = entries.length;
+    title.appendChild(count);
+    const actions = document.createElement("div");
+    actions.className = "category-actions";
+    const edit = document.createElement("button");
+    edit.className = "small-btn";
+    edit.textContent = "Umbenennen";
+    edit.addEventListener("click", () => renameCategory(category));
+    const del = document.createElement("button");
+    del.className = "small-btn";
+    del.textContent = "Löschen";
+    del.addEventListener("click", () => deleteCategory(category));
+    actions.append(edit, del);
+    head.append(title, actions);
+    block.appendChild(head);
+    if (entries.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "Noch keine Gedanken in dieser Kategorie.";
+      block.appendChild(empty);
+    } else {
+      entries.forEach(thought => {
+        const item = document.createElement("div");
+        item.className = "thought";
+        const text = document.createElement("div");
+        text.className = "thought-text";
+        text.textContent = thought.text;
+        const remove = document.createElement("button");
+        remove.className = "thought-delete";
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", "Gedanken löschen");
+        remove.addEventListener("click", () => deleteThought(thought.id));
+        item.append(text, remove);
+        block.appendChild(item);
+      });
+    }
+    list.appendChild(block);
+  });
+}
 $("date").textContent = new Intl.DateTimeFormat("de-DE", {
   weekday: "long",
   day: "numeric",
   month: "long",
   year: "numeric"
 }).format(new Date());
+renderCategorySelect();
+renderThoughts();
 render();
 </script>
 </body>
