@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f7f7f2">
@@ -17,9 +17,10 @@ body {
   background: #f7f7f2;
   color: #303b34;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: auto;
 }
 header {
-  margin: 15px 0 20px;
+  margin: 15px 0 15px;
 }
 h1 {
   font-size: 25px;
@@ -31,10 +32,33 @@ h1 {
   font-size: 13px;
   margin: 0;
 }
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  margin: 15px 0 10px;
+  color: #849087;
+  font-size: 12px;
+}
+.zoom-controls button {
+  border: 0;
+  background: #e8ebe4;
+  color: #526357;
+  border-radius: 8px;
+  width: 34px;
+  height: 30px;
+  font-size: 19px;
+}
+#zoomValue {
+  min-width: 38px;
+  text-align: center;
+}
 .board {
   position: relative;
   width: 100%;
   min-height: 250px;
+  transform-origin: top left;
 }
 .tile {
   position: absolute;
@@ -43,8 +67,7 @@ h1 {
   border-radius: 15px;
   padding: 13px;
   box-shadow: 0 3px 12px #0000000c;
-  overflow: hidden;
-  touch-action: auto;
+  overflow: visible;
 }
 .tile.dragging {
   z-index: 1000;
@@ -65,13 +88,15 @@ h1 {
   padding: 0 2px;
   cursor: grab;
   touch-action: none;
+  flex-shrink: 0;
 }
 .tile-title {
   flex: 1;
   min-width: 0;
   font-size: 15px;
   font-weight: 700;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 .icon-button {
   border: 0;
@@ -81,6 +106,24 @@ h1 {
   color: #536057;
   font-size: 13px;
   cursor: pointer;
+  flex-shrink: 0;
+}
+.color-picker {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.color-picker::-webkit-color-swatch-wrapper {
+  padding: 2px;
+}
+.color-picker::-webkit-color-swatch {
+  border: 0;
+  border-radius: 6px;
 }
 .tile-items {
   display: flex;
@@ -93,6 +136,7 @@ h1 {
   gap: 7px;
   font-size: 13px;
   line-height: 1.4;
+  min-width: 0;
 }
 .entry input {
   margin: 2px 0 0;
@@ -102,7 +146,9 @@ h1 {
 .entry-text {
   flex: 1;
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
 }
 .entry.done .entry-text {
   text-decoration: line-through;
@@ -112,6 +158,7 @@ h1 {
   display: flex;
   gap: 3px;
   opacity: .7;
+  flex-shrink: 0;
 }
 .entry-actions button {
   border: 0;
@@ -177,9 +224,6 @@ h1 {
   body {
     padding: 14px;
   }
-  .tile {
-    min-width: 135px;
-  }
 }
 </style>
 </head>
@@ -188,6 +232,12 @@ h1 {
   <h1>Meine Pinnwand</h1>
   <p class="intro">Ich sammel erstmal meine Gedanken!</p>
 </header>
+<div class="zoom-controls">
+  <span>Ansicht</span>
+  <button type="button" onclick="changeZoom(-0.1)">−</button>
+  <span id="zoomValue">100 %</span>
+  <button type="button" onclick="changeZoom(0.1)">＋</button>
+</div>
 <div class="board" id="board"></div>
 <div class="add-bottom">
   <button class="add-button" onclick="addCategory()">
@@ -206,19 +256,30 @@ const colors = [
   "#e1eeee",
   "#eee7d9"
 ];
-let categories = loadCategories();
+let zoomLevel = 1;
+function makeCategory(name, index) {
+  return {
+    name: name,
+    color: colors[index % colors.length],
+    items: [],
+    x: 10,
+    y: 10,
+    w: 220,
+    h: 170
+  };
+}
 function loadCategories() {
   let saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     try {
-      let data = JSON.parse(saved);
+      const data = JSON.parse(saved);
       if (Array.isArray(data)) {
         return data.map((item, index) => {
           if (typeof item === "string") {
             return makeCategory(item, index);
           }
           return {
-            name: item.name || "Neue Kachel",
+            name: item.name || "Meine Kachel",
             color: item.color || colors[index % colors.length],
             items: Array.isArray(item.items)
               ? item.items.map(entry =>
@@ -229,7 +290,9 @@ function loadCategories() {
                         done: !!entry.done
                       }
                 )
-              : [],
+              : Array.isArray(item.thoughts)
+                ? item.thoughts.map(text => ({ text, done: false }))
+                : [],
             x: Number.isFinite(item.x) ? item.x : 10,
             y: Number.isFinite(item.y) ? item.y : 10 + index * 190,
             w: Number.isFinite(item.w) ? item.w : 220,
@@ -238,64 +301,33 @@ function loadCategories() {
         });
       }
     } catch (e) {
-      console.log("Gespeicherte Kacheln konnten nicht gelesen werden.");
+      console.log("Gespeicherte Daten konnten nicht gelesen werden.");
     }
   }
-  return convertOldData();
+  return migrateOldData();
 }
-function makeCategory(name, index) {
-  return {
-    name: name || "Neue Kachel",
-    color: colors[index % colors.length],
-    items: [],
-    x: 10,
-    y: 10 + index * 190,
-    w: 220,
-    h: 170
-  };
-}
-function convertOldData() {
-  let oldCategories = [];
+function migrateOldData() {
+  const result = [];
   try {
-    const old = JSON.parse(localStorage.getItem("klarCategories") || "null");
-    if (Array.isArray(old)) {
-      oldCategories = old.map((item, index) =>
-        typeof item === "string"
-          ? makeCategory(item, index)
-          : item
-      );
-    }
-  } catch (e) {}
-  let result = oldCategories.map((item, index) => ({
-    name: item.name || "Neue Kachel",
-    color: item.color || colors[index % colors.length],
-    items: Array.isArray(item.items)
-      ? item.items
-      : Array.isArray(item.thoughts)
-        ? item.thoughts.map(text => ({ text, done: false }))
-        : [],
-    x: Number.isFinite(item.x) ? item.x : 10,
-    y: Number.isFinite(item.y) ? item.y : 10 + index * 190,
-    w: Number.isFinite(item.w) ? item.w : 220,
-    h: Number.isFinite(item.h) ? item.h : 170
-  }));
-  try {
-    const oldThoughts = JSON.parse(localStorage.getItem("klarThoughts") || "[]");
-    if (Array.isArray(oldThoughts)) {
-      if (!result.length && oldThoughts.length) {
-        result.push(makeCategory("Meine Gedanken", 0));
-      }
+    const oldThoughts = JSON.parse(
+      localStorage.getItem("klarThoughts") || "[]"
+    );
+    if (Array.isArray(oldThoughts) && oldThoughts.length) {
+      result.push(makeCategory("Meine Gedanken", 0));
       oldThoughts.forEach(thought => {
-        const text = typeof thought === "string" ? thought : thought.text;
-        if (text && result.length &&
-            !result.some(cat => cat.items.some(item => item.text === text))) {
+        const text = typeof thought === "string"
+          ? thought
+          : thought.text;
+        if (text) {
           result[0].items.push({ text, done: false });
         }
       });
     }
   } catch (e) {}
   try {
-    const oldNotes = JSON.parse(localStorage.getItem("klarNotes") || "[]");
+    const oldNotes = JSON.parse(
+      localStorage.getItem("klarNotes") || "[]"
+    );
     if (Array.isArray(oldNotes) && oldNotes.length) {
       if (!result.length) {
         result.push(makeCategory("Meine Notizen", 0));
@@ -310,17 +342,48 @@ function convertOldData() {
   } catch (e) {}
   return result;
 }
+let categories = loadCategories();
 function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(categories));
+}
+function changeZoom(amount) {
+  zoomLevel = Math.min(1.5, Math.max(0.4, zoomLevel + amount));
+  zoomLevel = Math.round(zoomLevel * 10) / 10;
+  board.style.transform = `scale(${zoomLevel})`;
+  board.style.width = (100 / zoomLevel) + "%";
+  document.getElementById("zoomValue").textContent =
+    Math.round(zoomLevel * 100) + " %";
+  updateBoardHeight();
+}
+function getTextWidth(text, font) {
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d");
+  context.font = font;
+  return context.measureText(text).width;
+}
+function minimumTileWidth(cat) {
+  let widest = 0;
+  const allTexts = [cat.name, ...cat.items.map(item => item.text)];
+  allTexts.forEach(text => {
+    const words = String(text || "").split(/\s+/);
+    words.forEach(word => {
+      const width = getTextWidth(word, "13px -apple-system, sans-serif");
+      widest = Math.max(widest, width);
+    });
+  });
+  const titleWidth = getTextWidth(cat.name, "bold 15px -apple-system, sans-serif");
+  return Math.max(150, widest + 76, titleWidth + 105);
 }
 function render() {
   board.innerHTML = "";
   if (!categories.length) {
-    board.innerHTML = '<div class="empty">Deine Pinnwand ist noch leer.</div>';
+    board.innerHTML =
+      '<div class="empty">Deine Pinnwand ist noch leer.</div>';
     board.style.height = "250px";
     return;
   }
   categories.forEach((cat, index) => {
+    cat.w = Math.max(cat.w || 220, minimumTileWidth(cat));
     const tile = document.createElement("div");
     tile.className = "tile";
     tile.dataset.index = index;
@@ -331,20 +394,21 @@ function render() {
     tile.style.minHeight = cat.h + "px";
     tile.innerHTML = `
       <div class="tile-top">
-        <button class="drag-handle" title="Kachel verschieben">⠿</button>
+        <button class="drag-handle" type="button" title="Kachel verschieben">⠿</button>
         <div class="tile-title"></div>
-        <button class="icon-button rename-button" title="Umbenennen">✎</button>
-        <button class="icon-button color-button" title="Farbe ändern">●</button>
-        <button class="icon-button delete-button" title="Löschen">×</button>
+        <button class="icon-button rename-button" type="button" title="Umbenennen">✎</button>
+        <input class="color-picker" type="color" title="Farbe ändern">
+        <button class="icon-button delete-button" type="button" title="Löschen">×</button>
       </div>
       <div class="tile-items"></div>
       <form class="add-entry">
         <input type="text" placeholder="Gedanken sammeln …" aria-label="Neuer Eintrag">
         <button type="submit">＋</button>
       </form>
-      <button class="resize-handle" title="Kachelgröße ändern">↘</button>
+      <button class="resize-handle" type="button" title="Kachelgröße ändern">↘</button>
     `;
     tile.querySelector(".tile-title").textContent = cat.name;
+    tile.querySelector(".color-picker").value = colorToHex(cat.color);
     const itemsBox = tile.querySelector(".tile-items");
     cat.items.forEach((item, itemIndex) => {
       const entry = document.createElement("div");
@@ -366,7 +430,9 @@ function render() {
       edit.type = "button";
       edit.textContent = "✎";
       edit.title = "Eintrag bearbeiten";
-      edit.addEventListener("click", () => editEntry(index, itemIndex));
+      edit.addEventListener("click", () => {
+        editEntry(index, itemIndex);
+      });
       const remove = document.createElement("button");
       remove.type = "button";
       remove.textContent = "×";
@@ -386,28 +452,23 @@ function render() {
       const name = prompt("Wie soll die Kachel heißen?", cat.name);
       if (name && name.trim()) {
         categories[index].name = name.trim();
+        categories[index].w = Math.max(
+          categories[index].w,
+          minimumTileWidth(categories[index])
+        );
         save();
         render();
       }
     });
-    tile.querySelector(".color-button").addEventListener("click", () => {
-      const picker = document.createElement("input");
-      picker.type = "color";
-      picker.value = colorToHex(cat.color);
-      picker.style.position = "fixed";
-      picker.style.opacity = "0";
-      document.body.appendChild(picker);
-      picker.addEventListener("input", () => {
-        categories[index].color = picker.value;
-        tile.style.background = picker.value;
-        save();
-      });
-      picker.addEventListener("change", () => picker.remove());
-      picker.click();
+    tile.querySelector(".color-picker").addEventListener("input", event => {
+      categories[index].color = event.target.value;
+      tile.style.background = event.target.value;
+      save();
     });
     tile.querySelector(".delete-button").addEventListener("click", () => {
       if (confirm("Möchtest du diese Kachel wirklich löschen?")) {
         categories.splice(index, 1);
+        compactTiles();
         save();
         render();
       }
@@ -418,6 +479,10 @@ function render() {
       const value = input.value.trim();
       if (value) {
         categories[index].items.push({ text: value, done: false });
+        categories[index].w = Math.max(
+          categories[index].w,
+          minimumTileWidth(categories[index])
+        );
         save();
         render();
       }
@@ -429,42 +494,80 @@ function render() {
   updateBoardHeight();
 }
 function colorToHex(color) {
-  if (color && color.startsWith("#")) return color;
-  return "#e4eee2";
+  return color && color.startsWith("#") ? color : "#e4eee2";
 }
 function editEntry(categoryIndex, itemIndex) {
   const item = categories[categoryIndex].items[itemIndex];
   const value = prompt("Eintrag bearbeiten:", item.text);
   if (value !== null && value.trim()) {
     item.text = value.trim();
+    categories[categoryIndex].w = Math.max(
+      categories[categoryIndex].w,
+      minimumTileWidth(categories[categoryIndex])
+    );
     save();
     render();
   }
 }
 function addCategory() {
-  const index = categories.length;
-  const cat = makeCategory("Neue Kachel", index);
+  const name = prompt("Wie soll deine neue Kachel heißen?");
+  if (!name || !name.trim()) return;
+  const cat = makeCategory(name.trim(), categories.length);
   cat.x = 10;
   cat.y = getLowestBottom() + 15;
+  cat.w = Math.max(220, minimumTileWidth(cat));
   categories.push(cat);
+  compactTiles();
   save();
   render();
-  setTimeout(() => {
-    const title = board.querySelectorAll(".tile-title")[index];
-    if (title) {
-      const button = title.parentElement.querySelector(".rename-button");
-      button.click();
-    }
-  }, 50);
 }
 function getLowestBottom() {
-  return categories.reduce((max, cat) =>
-    Math.max(max, cat.y + cat.h), 0);
+  return categories.reduce(
+    (max, cat) => Math.max(max, cat.y + cat.h),
+    0
+  );
+}
+function overlapsAt(a, b, y) {
+  return a.x < b.x + b.w &&
+         a.x + a.w > b.x &&
+         y < b.y + b.h &&
+         y + a.h > b.y;
+}
+function compactTiles() {
+  const ordered = [...categories].sort((a, b) => a.y - b.y);
+  const placed = [];
+  ordered.forEach(cat => {
+    cat.w = Math.max(cat.w, minimumTileWidth(cat));
+    const possiblePositions = [0];
+    placed.forEach(other => {
+      if (cat.x < other.x + other.w &&
+          cat.x + cat.w > other.x) {
+        possiblePositions.push(other.y + other.h + 12);
+      }
+    });
+    possiblePositions.sort((a, b) => a - b);
+    let chosenY = 0;
+    for (const candidate of possiblePositions) {
+      const blocked = placed.some(other =>
+        overlapsAt(cat, other, candidate)
+      );
+      if (!blocked) {
+        chosenY = candidate;
+        break;
+      }
+    }
+    cat.y = chosenY;
+    placed.push(cat);
+  });
+  updateBoardHeight();
 }
 function updateBoardHeight() {
-  const bottom = categories.reduce((max, cat) =>
-    Math.max(max, cat.y + cat.h), 0);
-  board.style.height = Math.max(250, bottom + 15) + "px";
+  const bottom = categories.reduce(
+    (max, cat) => Math.max(max, cat.y + cat.h),
+    0
+  );
+  const rawHeight = Math.max(250, bottom + 20);
+  board.style.height = rawHeight + "px";
 }
 function setupDrag(tile) {
   const handle = tile.querySelector(".drag-handle");
@@ -479,10 +582,8 @@ function setupDrag(tile) {
     tile.classList.add("dragging");
     handle.setPointerCapture(event.pointerId);
     function move(e) {
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      cat.x = Math.max(0, originalX + dx);
-      cat.y = Math.max(0, originalY + dy);
+      cat.x = Math.max(0, originalX + (e.clientX - startX) / zoomLevel);
+      cat.y = Math.max(0, originalY + (e.clientY - startY) / zoomLevel);
       tile.style.left = cat.x + "px";
       tile.style.top = cat.y + "px";
     }
@@ -491,7 +592,7 @@ function setupDrag(tile) {
       handle.removeEventListener("pointerup", end);
       handle.removeEventListener("pointercancel", end);
       tile.classList.remove("dragging");
-      settleAll();
+      compactTiles();
       save();
       render();
     }
@@ -513,8 +614,15 @@ function setupResize(tile) {
     const startH = cat.h;
     handle.setPointerCapture(event.pointerId);
     function move(e) {
-      cat.w = Math.max(150, startW + e.clientX - startX);
-      cat.h = Math.max(150, startH + e.clientY - startY);
+      const minWidth = minimumTileWidth(cat);
+      cat.w = Math.max(
+        minWidth,
+        startW + (e.clientX - startX) / zoomLevel
+      );
+      cat.h = Math.max(
+        150,
+        startH + (e.clientY - startY) / zoomLevel
+      );
       tile.style.width = cat.w + "px";
       tile.style.minHeight = cat.h + "px";
     }
@@ -522,7 +630,7 @@ function setupResize(tile) {
       handle.removeEventListener("pointermove", move);
       handle.removeEventListener("pointerup", end);
       handle.removeEventListener("pointercancel", end);
-      settleAll();
+      compactTiles();
       save();
       render();
     }
@@ -531,31 +639,8 @@ function setupResize(tile) {
     handle.addEventListener("pointercancel", end);
   });
 }
-function overlaps(a, b) {
-  return a.x < b.x + b.w &&
-         a.x + a.w > b.x &&
-         a.y < b.y + b.h &&
-         a.y + a.h > b.y;
-}
-function settleAll() {
-  for (let pass = 0; pass < categories.length * 3; pass++) {
-    let changed = false;
-    for (let i = 0; i < categories.length; i++) {
-      for (let j = 0; j < categories.length; j++) {
-        if (i === j) continue;
-        const a = categories[i];
-        const b = categories[j];
-        if (overlaps(a, b)) {
-          b.y = a.y + a.h + 12;
-          changed = true;
-        }
-      }
-    }
-    if (!changed) break;
-  }
-  updateBoardHeight();
-}
 render();
+changeZoom(0);
 </script>
 </body>
 </html>
