@@ -20,7 +20,7 @@ body {
   overflow-x: auto;
 }
 header {
-  margin: 15px 0 15px;
+  margin: 15px 0;
 }
 h1 {
   font-size: 25px;
@@ -59,10 +59,10 @@ h1 {
   width: 100%;
   min-height: 250px;
   transform-origin: top left;
+  touch-action: pan-y;
 }
 .tile {
   position: absolute;
-  min-width: 150px;
   min-height: 150px;
   border-radius: 15px;
   padding: 13px;
@@ -220,11 +220,6 @@ h1 {
   font-size: 13px;
   padding: 15px 2px;
 }
-@media (max-width: 400px) {
-  body {
-    padding: 14px;
-  }
-}
 </style>
 </head>
 <body>
@@ -257,6 +252,8 @@ const colors = [
   "#eee7d9"
 ];
 let zoomLevel = 1;
+let panX = 0;
+let panY = 0;
 function makeCategory(name, index) {
   return {
     name: name,
@@ -269,7 +266,7 @@ function makeCategory(name, index) {
   };
 }
 function loadCategories() {
-  let saved = localStorage.getItem(STORAGE_KEY);
+  const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     try {
       const data = JSON.parse(saved);
@@ -291,7 +288,10 @@ function loadCategories() {
                       }
                 )
               : Array.isArray(item.thoughts)
-                ? item.thoughts.map(text => ({ text, done: false }))
+                ? item.thoughts.map(text => ({
+                    text: text,
+                    done: false
+                  }))
                 : [],
             x: Number.isFinite(item.x) ? item.x : 10,
             y: Number.isFinite(item.y) ? item.y : 10 + index * 190,
@@ -333,7 +333,9 @@ function migrateOldData() {
         result.push(makeCategory("Meine Notizen", 0));
       }
       oldNotes.forEach(note => {
-        const text = typeof note === "string" ? note : note.text;
+        const text = typeof note === "string"
+          ? note
+          : note.text;
         if (text && !result[0].items.some(item => item.text === text)) {
           result[0].items.push({ text, done: false });
         }
@@ -346,15 +348,30 @@ let categories = loadCategories();
 function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(categories));
 }
-function changeZoom(amount) {
-  zoomLevel = Math.min(1.5, Math.max(0.4, zoomLevel + amount));
-  zoomLevel = Math.round(zoomLevel * 10) / 10;
-  board.style.transform = `scale(${zoomLevel})`;
-  board.style.width = (100 / zoomLevel) + "%";
+/* ZOOM */
+function applyZoom(newZoom, screenX, screenY) {
+  const rect = board.getBoundingClientRect();
+  const baseLeft = rect.left - panX;
+  const baseTop = rect.top - panY;
+  const anchorX = (screenX - rect.left) / zoomLevel;
+  const anchorY = (screenY - rect.top) / zoomLevel;
+  zoomLevel = Math.min(1.5, Math.max(0.4, newZoom));
+  panX = screenX - baseLeft - anchorX * zoomLevel;
+  panY = screenY - baseTop - anchorY * zoomLevel;
+  board.style.transform =
+    `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
   document.getElementById("zoomValue").textContent =
     Math.round(zoomLevel * 100) + " %";
   updateBoardHeight();
 }
+function changeZoom(amount) {
+  applyZoom(
+    zoomLevel + amount,
+    window.innerWidth / 2,
+    window.innerHeight / 2
+  );
+}
+/* WORTBREITE */
 function getTextWidth(text, font) {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
@@ -362,18 +379,29 @@ function getTextWidth(text, font) {
   return context.measureText(text).width;
 }
 function minimumTileWidth(cat) {
-  let widest = 0;
-  const allTexts = [cat.name, ...cat.items.map(item => item.text)];
-  allTexts.forEach(text => {
-    const words = String(text || "").split(/\s+/);
-    words.forEach(word => {
-      const width = getTextWidth(word, "13px -apple-system, sans-serif");
-      widest = Math.max(widest, width);
+  let widestEntryWord = 0;
+  let widestTitleWord = 0;
+  String(cat.name || "").split(/\s+/).forEach(word => {
+    widestTitleWord = Math.max(
+      widestTitleWord,
+      getTextWidth(word, "bold 15px -apple-system, sans-serif")
+    );
+  });
+  cat.items.forEach(item => {
+    String(item.text || "").split(/\s+/).forEach(word => {
+      widestEntryWord = Math.max(
+        widestEntryWord,
+        getTextWidth(word, "13px -apple-system, sans-serif")
+      );
     });
   });
-  const titleWidth = getTextWidth(cat.name, "bold 15px -apple-system, sans-serif");
-  return Math.max(150, widest + 76, titleWidth + 105);
+  return Math.max(
+    150,
+    widestEntryWord + 85,
+    widestTitleWord + 155
+  );
 }
+/* PINNWAND */
 function render() {
   board.innerHTML = "";
   if (!categories.length) {
@@ -468,7 +496,6 @@ function render() {
     tile.querySelector(".delete-button").addEventListener("click", () => {
       if (confirm("Möchtest du diese Kachel wirklich löschen?")) {
         categories.splice(index, 1);
-        compactTiles();
         save();
         render();
       }
@@ -478,7 +505,10 @@ function render() {
       const input = tile.querySelector(".add-entry input");
       const value = input.value.trim();
       if (value) {
-        categories[index].items.push({ text: value, done: false });
+        categories[index].items.push({
+          text: value,
+          done: false
+        });
         categories[index].w = Math.max(
           categories[index].w,
           minimumTileWidth(categories[index])
@@ -494,7 +524,9 @@ function render() {
   updateBoardHeight();
 }
 function colorToHex(color) {
-  return color && color.startsWith("#") ? color : "#e4eee2";
+  return color && color.startsWith("#")
+    ? color
+    : "#e4eee2";
 }
 function editEntry(categoryIndex, itemIndex) {
   const item = categories[categoryIndex].items[itemIndex];
@@ -509,58 +541,27 @@ function editEntry(categoryIndex, itemIndex) {
     render();
   }
 }
-function addCategory() {
-  const name = prompt("Wie soll deine neue Kachel heißen?");
-  if (!name || !name.trim()) return;
-  const cat = makeCategory(name.trim(), categories.length);
-  cat.x = 10;
-  cat.y = getLowestBottom() + 15;
-  cat.w = Math.max(220, minimumTileWidth(cat));
-  categories.push(cat);
-  compactTiles();
-  save();
-  render();
-}
+/* NEUE KACHEL */
 function getLowestBottom() {
   return categories.reduce(
     (max, cat) => Math.max(max, cat.y + cat.h),
     0
   );
 }
-function overlapsAt(a, b, y) {
-  return a.x < b.x + b.w &&
-         a.x + a.w > b.x &&
-         y < b.y + b.h &&
-         y + a.h > b.y;
+function addCategory() {
+  const name = prompt("Wie soll deine neue Kachel heißen?");
+  if (!name || !name.trim()) return;
+  const cat = makeCategory(name.trim(), categories.length);
+  cat.x = 10;
+  cat.y = categories.length
+    ? getLowestBottom() + 15
+    : 10;
+  cat.w = Math.max(220, minimumTileWidth(cat));
+  categories.push(cat);
+  save();
+  render();
 }
-function compactTiles() {
-  const ordered = [...categories].sort((a, b) => a.y - b.y);
-  const placed = [];
-  ordered.forEach(cat => {
-    cat.w = Math.max(cat.w, minimumTileWidth(cat));
-    const possiblePositions = [0];
-    placed.forEach(other => {
-      if (cat.x < other.x + other.w &&
-          cat.x + cat.w > other.x) {
-        possiblePositions.push(other.y + other.h + 12);
-      }
-    });
-    possiblePositions.sort((a, b) => a - b);
-    let chosenY = 0;
-    for (const candidate of possiblePositions) {
-      const blocked = placed.some(other =>
-        overlapsAt(cat, other, candidate)
-      );
-      if (!blocked) {
-        chosenY = candidate;
-        break;
-      }
-    }
-    cat.y = chosenY;
-    placed.push(cat);
-  });
-  updateBoardHeight();
-}
+/* HÖHE DER PINNWAND */
 function updateBoardHeight() {
   const bottom = categories.reduce(
     (max, cat) => Math.max(max, cat.y + cat.h),
@@ -568,7 +569,10 @@ function updateBoardHeight() {
   );
   const rawHeight = Math.max(250, bottom + 20);
   board.style.height = rawHeight + "px";
+  board.style.marginBottom =
+    Math.max(0, rawHeight * (zoomLevel - 1) + panY) + "px";
 }
+/* KACHELN VERSCHIEBEN */
 function setupDrag(tile) {
   const handle = tile.querySelector(".drag-handle");
   handle.addEventListener("pointerdown", event => {
@@ -582,8 +586,14 @@ function setupDrag(tile) {
     tile.classList.add("dragging");
     handle.setPointerCapture(event.pointerId);
     function move(e) {
-      cat.x = Math.max(0, originalX + (e.clientX - startX) / zoomLevel);
-      cat.y = Math.max(0, originalY + (e.clientY - startY) / zoomLevel);
+      cat.x = Math.max(
+        0,
+        originalX + (e.clientX - startX) / zoomLevel
+      );
+      cat.y = Math.max(
+        0,
+        originalY + (e.clientY - startY) / zoomLevel
+      );
       tile.style.left = cat.x + "px";
       tile.style.top = cat.y + "px";
     }
@@ -592,15 +602,15 @@ function setupDrag(tile) {
       handle.removeEventListener("pointerup", end);
       handle.removeEventListener("pointercancel", end);
       tile.classList.remove("dragging");
-      compactTiles();
       save();
-      render();
+      updateBoardHeight();
     }
     handle.addEventListener("pointermove", move);
     handle.addEventListener("pointerup", end);
     handle.addEventListener("pointercancel", end);
   });
 }
+/* KACHELN VERGRÖSSERN UND VERKLEINERN */
 function setupResize(tile) {
   const handle = tile.querySelector(".resize-handle");
   handle.addEventListener("pointerdown", event => {
@@ -630,15 +640,75 @@ function setupResize(tile) {
       handle.removeEventListener("pointermove", move);
       handle.removeEventListener("pointerup", end);
       handle.removeEventListener("pointercancel", end);
-      compactTiles();
       save();
-      render();
+      updateBoardHeight();
     }
     handle.addEventListener("pointermove", move);
     handle.addEventListener("pointerup", end);
     handle.addEventListener("pointercancel", end);
   });
 }
+/* ZWEI-FINGER-ZOOM */
+let pinchStartDistance = 0;
+let pinchStartZoom = 1;
+let pinchAnchorX = 0;
+let pinchAnchorY = 0;
+function getPinchDistance(touches) {
+  const dx = touches[0].clientX - touches[1].clientX;
+  const dy = touches[0].clientY - touches[1].clientY;
+  return Math.sqrt(dx * dx + dy * dy);
+}
+board.addEventListener("touchstart", event => {
+  if (event.touches.length === 2) {
+    event.preventDefault();
+    const rect = board.getBoundingClientRect();
+    const midX =
+      (event.touches[0].clientX + event.touches[1].clientX) / 2;
+    const midY =
+      (event.touches[0].clientY + event.touches[1].clientY) / 2;
+    pinchStartDistance = getPinchDistance(event.touches);
+    pinchStartZoom = zoomLevel;
+    pinchAnchorX = (midX - rect.left) / zoomLevel;
+    pinchAnchorY = (midY - rect.top) / zoomLevel;
+  }
+}, { passive: false });
+board.addEventListener("touchmove", event => {
+  if (event.touches.length === 2 && pinchStartDistance > 0) {
+    event.preventDefault();
+    const midX =
+      (event.touches[0].clientX + event.touches[1].clientX) / 2;
+    const midY =
+      (event.touches[0].clientY + event.touches[1].clientY) / 2;
+    const newZoom = Math.min(
+      1.5,
+      Math.max(
+        0.4,
+        pinchStartZoom *
+        getPinchDistance(event.touches) / pinchStartDistance
+      )
+    );
+    const rect = board.getBoundingClientRect();
+    const baseLeft = rect.left - panX;
+    const baseTop = rect.top - panY;
+    zoomLevel = newZoom;
+    panX = midX - baseLeft - pinchAnchorX * zoomLevel;
+    panY = midY - baseTop - pinchAnchorY * zoomLevel;
+    board.style.transform =
+      `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
+    document.getElementById("zoomValue").textContent =
+      Math.round(zoomLevel * 100) + " %";
+    updateBoardHeight();
+  }
+}, { passive: false });
+board.addEventListener("touchend", event => {
+  if (event.touches.length < 2) {
+    pinchStartDistance = 0;
+  }
+});
+board.addEventListener("touchcancel", () => {
+  pinchStartDistance = 0;
+});
+/* START */
 render();
 changeZoom(0);
 </script>
