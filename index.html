@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f7f7f2">
@@ -11,15 +11,30 @@
 * {
   box-sizing: border-box;
 }
-body {
+html, body {
+  width: 100%;
+  height: 100%;
   margin: 0;
-  padding: 18px;
+}
+body {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding:
+    env(safe-area-inset-top)
+    18px
+    env(safe-area-inset-bottom);
   background: #f7f7f2;
   color: #303b34;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 header {
-  margin: 15px 0;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
 }
 h1 {
   font-size: 25px;
@@ -33,11 +48,12 @@ h1 {
 }
 /* ZOOM-STEUERUNG BLEIBT FEST */
 .zoom-controls {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 9px;
-  margin: 15px 0 10px;
+  margin: 12px 0;
   color: #849087;
   font-size: 12px;
 }
@@ -58,9 +74,8 @@ h1 {
 .board-viewport {
   position: relative;
   width: 100%;
-  height: 65vh;
-  min-height: 300px;
-  max-height: 750px;
+  flex: 1;
+  min-height: 120px;
   overflow: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
@@ -220,9 +235,11 @@ h1 {
   touch-action: none;
 }
 .add-bottom {
+  flex-shrink: 0;
   display: flex;
   justify-content: center;
-  margin: 18px 0 25px;
+  margin: 12px 0 0;
+  padding: 0 0 2px;
 }
 .add-button {
   border: 0;
@@ -401,7 +418,7 @@ function minimumTileWidth(cat) {
     widestTitleWord + 155
   );
 }
-/* ÜBERLAPPUNGEN VERHINDERN */
+/* ÜBERLAPPUNGEN PRÜFEN */
 function overlaps(a, b) {
   return (
     a.x < b.x + b.w &&
@@ -415,6 +432,54 @@ function collides(candidate, currentIndex) {
     if (index === currentIndex) return false;
     return overlaps(candidate, other);
   });
+}
+/*
+  NÄCHSTE FREIE POSITION FINDEN
+  Die Suche startet an der gewünschten Ablageposition.
+  Sie prüft immer größere Bereiche um diese Position.
+*/
+function findNearestFreePosition(cat, currentIndex) {
+  const startX = cat.x;
+  const startY = cat.y;
+  const step = 20;
+  const maxRings = 150;
+  for (let ring = 1; ring <= maxRings; ring++) {
+    let bestPosition = null;
+    let bestDistance = Infinity;
+    function checkPosition(x, y) {
+      if (x < 0 || y < 0) return;
+      const candidate = {
+        x: x,
+        y: y,
+        w: cat.w,
+        h: cat.h
+      };
+      if (!collides(candidate, currentIndex)) {
+        const dx = x - startX;
+        const dy = y - startY;
+        const distance = dx * dx + dy * dy;
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          bestPosition = { x, y };
+        }
+      }
+    }
+    const offset = ring * step;
+    for (let i = -ring; i <= ring; i++) {
+      checkPosition(startX + i * step, startY - offset);
+      checkPosition(startX + i * step, startY + offset);
+      checkPosition(startX - offset, startY + i * step);
+      checkPosition(startX + offset, startY + i * step);
+    }
+    if (bestPosition) {
+      return bestPosition;
+    }
+  }
+  /* Sicherheitslösung: unterhalb aller anderen Kacheln */
+  return {
+    x: startX,
+    y: getLowestBottom() + 15
+  };
 }
 /* BEREITS ÜBERLAPPENDE KACHELN BEIM START SORTIEREN */
 function resolveExistingOverlaps() {
@@ -593,7 +658,7 @@ function render() {
     setupDrag(tile);
     setupResize(tile);
   });
-  /* Tatsächliche Höhe der Kacheln übernehmen */
+  /* TATSÄCHLICHE HÖHE DER KACHELN ÜBERNEHMEN */
   categories.forEach((cat, index) => {
     const tile = board.children[index];
     cat.h = Math.max(cat.h, tile.offsetHeight);
@@ -644,7 +709,7 @@ function addCategory() {
   save();
   render();
 }
-/* KACHELN VERSCHIEBEN */
+/* KACHELN FREI VERSCHIEBEN */
 function setupDrag(tile) {
   const handle = tile.querySelector(".drag-handle");
   handle.addEventListener("pointerdown", event => {
@@ -658,24 +723,39 @@ function setupDrag(tile) {
     tile.classList.add("dragging");
     handle.setPointerCapture(event.pointerId);
     function move(e) {
-      const candidate = {
-        x: Math.max(0, originalX + (e.clientX - startX) / zoomLevel),
-        y: Math.max(0, originalY + (e.clientY - startY) / zoomLevel),
-        w: cat.w,
-        h: cat.h
-      };
-      if (!collides(candidate, index)) {
-        cat.x = candidate.x;
-        cat.y = candidate.y;
-        tile.style.left = cat.x + "px";
-        tile.style.top = cat.y + "px";
-      }
+      /*
+        Während des Ziehens wird KEINE
+        Überlappungsprüfung durchgeführt.
+        Die Kachel darf frei über andere Kacheln wandern.
+      */
+      cat.x = Math.max(
+        0,
+        originalX + (e.clientX - startX) / zoomLevel
+      );
+      cat.y = Math.max(
+        0,
+        originalY + (e.clientY - startY) / zoomLevel
+      );
+      tile.style.left = cat.x + "px";
+      tile.style.top = cat.y + "px";
     }
     function end() {
       handle.removeEventListener("pointermove", move);
       handle.removeEventListener("pointerup", end);
       handle.removeEventListener("pointercancel", end);
       tile.classList.remove("dragging");
+      /*
+        Erst beim Loslassen wird geprüft.
+        Bei einer Überlappung wird die nächstgelegene
+        freie Position gesucht.
+      */
+      if (collides(cat, index)) {
+        const freePosition = findNearestFreePosition(cat, index);
+        cat.x = freePosition.x;
+        cat.y = freePosition.y;
+        tile.style.left = cat.x + "px";
+        tile.style.top = cat.y + "px";
+      }
       save();
       updateBoardSize();
     }
