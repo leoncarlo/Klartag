@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f4ee">
 <title>KlarTag</title>
 <style>
@@ -17,7 +17,12 @@ body {
 header { margin: 15px 0 30px; }
 .logo { font-size: 30px; font-weight: 800; letter-spacing: -1.5px; }
 .subtitle { color: #849087; font-size: 10px; letter-spacing: 2px; margin-top: 5px; }
-h1 { font-size: 29px; line-height: 1.2; margin: 12px 0; letter-spacing: -1px; }
+h1 {
+  font-size: 29px;
+  line-height: 1.2;
+  margin: 12px 0;
+  letter-spacing: -1px;
+}
 .date { color: #879087; font-size: 14px; }
 .card {
   background: white;
@@ -27,7 +32,11 @@ h1 { font-size: 29px; line-height: 1.2; margin: 12px 0; letter-spacing: -1px; }
   box-shadow: 0 4px 18px #293d3209;
 }
 .card h2 { font-size: 17px; margin: 0 0 17px; }
-.counter { float: right; color: #829384; font-size: 12px; }
+.counter {
+  float: right;
+  color: #829384;
+  font-size: 12px;
+}
 .task {
   display: flex;
   align-items: center;
@@ -38,13 +47,20 @@ h1 { font-size: 29px; line-height: 1.2; margin: 12px 0; letter-spacing: -1px; }
 .task:last-child { border: 0; }
 .task input { accent-color: #69836e; width: 19px; height: 19px; }
 .task.done span { text-decoration: line-through; color: #a4aca5; }
-.task span { flex: 1; font-size: 14px; overflow-wrap: anywhere; }
+.task span {
+  flex: 1;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
 .delete {
-  border: 0; background: transparent; color: #a3aaa3;
-  font-size: 19px; padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: #a3aaa3;
+  font-size: 19px;
+  padding: 4px 8px;
 }
 .add { display: flex; gap: 8px; margin-top: 14px; }
-input[type="text"], textarea, select {
+input[type="text"], textarea {
   width: 100%;
   border: 1px solid #e8ebe4;
   border-radius: 11px;
@@ -55,107 +71,208 @@ input[type="text"], textarea, select {
   background: #fbfbf8;
   color: #293d32;
 }
-input:focus, textarea:focus, select:focus {
-  border-color: #8ca18d;
-}
+input:focus, textarea:focus { border-color: #8ca18d; }
 button.addbtn {
-  border: 0; background: #526e58; color: white;
-  border-radius: 11px; padding: 0 17px;
+  border: 0;
+  background: #526e58;
+  color: white;
+  border-radius: 11px;
+  padding: 0 17px;
   font-size: 21px;
 }
-textarea { min-height: 100px; resize: vertical; }
 .progress-number {
-  font-size: 30px; font-weight: 800; letter-spacing: -1px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
 }
 .progress-label { color: #849087; font-size: 12px; margin-top: 4px; }
 .progress-track {
-  height: 10px; background: #e9eee7;
-  border-radius: 20px; overflow: hidden; margin-top: 12px;
+  height: 10px;
+  background: #e9eee7;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
 }
 .progress-fill {
-  height: 100%; width: 0%; background: #819681;
-  border-radius: 20px; transition: width .3s ease;
+  height: 100%;
+  width: 0%;
+  background: #819681;
+  border-radius: 20px;
+  transition: width .3s ease;
 }
 .progress-stats {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 12px; margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 .stat { background: #f7f8f4; border-radius: 14px; padding: 14px; }
 .stat strong { display: block; font-size: 24px; margin-bottom: 4px; }
 .stat span { color: #849087; font-size: 11px; }
 .week-chart {
-  display: flex; align-items: end; justify-content: space-between;
-  gap: 8px; height: 115px; padding-top: 10px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px;
+  height: 115px;
+  padding-top: 10px;
 }
 .day-column {
-  flex: 1; height: 100%; display: flex;
-  flex-direction: column; justify-content: end;
-  align-items: center; gap: 7px;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  gap: 7px;
 }
 .bar-area {
-  height: 85px; width: 100%; display: flex;
-  align-items: end; justify-content: center;
+  height: 85px;
+  width: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: center;
 }
 .day-bar {
-  width: 19px; max-width: 100%; min-height: 3px;
-  background: #819681; border-radius: 6px 6px 2px 2px;
+  width: 19px;
+  max-width: 100%;
+  min-height: 3px;
+  background: #819681;
+  border-radius: 6px 6px 2px 2px;
 }
 .day-bar.today { background: #526e58; }
 .day-label, .day-count { color: #849087; font-size: 10px; }
 .hint { color: #98a198; font-size: 11px; margin-top: 9px; }
-.note-form { display: flex; flex-direction: column; gap: 11px; }
-.note-save {
-  border: 0; background: #526e58; color: white;
-  border-radius: 11px; padding: 14px;
-  font: inherit; font-size: 14px; font-weight: 600;
+/* PINNWAND */
+.board-intro {
+  color: #849087;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: -5px 0 15px;
 }
-.note-save:active { opacity: .8; }
-.category-title {
-  font-size: 14px; font-weight: 700;
-  display: flex; align-items: center; gap: 7px;
+.board-add {
+  width: 100%;
+  border: 0;
+  background: #526e58;
+  color: white;
+  border-radius: 12px;
+  padding: 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 15px;
 }
-.category-count {
-  color: #849087; font-size: 11px; font-weight: 400;
+.board {
+  position: relative;
+  width: 100%;
+  min-height: 450px;
+  overflow: visible;
+  border-radius: 14px;
+  background-image: radial-gradient(#d9ddd4 1px, transparent 1px);
+  background-size: 17px 17px;
 }
-.category-block {
-  border-top: 1px solid #eff0eb;
-  padding: 15px 0;
+.tile {
+  position: absolute;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 15px #293d3212;
+  overflow: hidden;
+  border: 1px solid #0000000a;
 }
-.category-block:first-child { border-top: 0; }
-.category-head {
-  display: flex; align-items: center;
-  justify-content: space-between; gap: 8px;
+.tile-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  margin-bottom: 8px;
 }
-.category-actions { display: flex; gap: 5px; }
-.small-btn {
-  border: 0; background: #f2f4ef; color: #718174;
-  border-radius: 8px; padding: 7px 9px;
-  font-size: 11px;
+.tile-name {
+  font-size: 13px;
+  font-weight: 750;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.thought {
-  background: #f8f9f6; border-radius: 12px;
-  padding: 12px; margin-top: 9px;
-  display: flex; align-items: flex-start; gap: 8px;
+.tile-button {
+  border: 0;
+  background: #ffffff80;
+  color: #45554a;
+  border-radius: 7px;
+  min-width: 27px;
+  height: 27px;
+  padding: 3px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.thought-text {
-  flex: 1; font-size: 13px; line-height: 1.5;
-  white-space: pre-wrap; overflow-wrap: anywhere;
+.move-handle {
+  cursor: grab;
+  touch-action: none;
+  font-size: 17px;
 }
-.thought-delete {
-  border: 0; background: transparent;
-  color: #a3aaa3; font-size: 18px; padding: 0 4px;
+.color-picker {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: transparent;
+  overflow: hidden;
+  flex-shrink: 0;
 }
-.empty { color: #98a198; font-size: 13px; padding: 12px 0; }
-.manage-categories {
-  border: 1px solid #e8ebe4; background: #fbfbf8;
-  color: #526e58; border-radius: 11px;
-  padding: 12px; width: 100%; font: inherit;
-  font-size: 13px; margin-top: 12px;
+.color-picker::-webkit-color-swatch-wrapper { padding: 0; }
+.color-picker::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.tile-text {
+  flex: 1;
+  min-height: 50px;
+  width: 100%;
+  border: 0;
+  outline: none;
+  resize: none;
+  padding: 4px 2px;
+  background: transparent;
+  color: #293d32;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  touch-action: pan-y;
+}
+.tile-text::placeholder { color: #53645799; }
+.resize-handle {
+  position: absolute;
+  width: 29px;
+  height: 29px;
+  right: 0;
+  bottom: 0;
+  border-radius: 10px 0 0 0;
+  background: #ffffffa8;
+  color: #45554a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  cursor: nwse-resize;
+  touch-action: none;
+  user-select: none;
+}
+.board-empty {
+  color: #98a198;
+  font-size: 13px;
+  text-align: center;
+  padding: 35px 15px;
 }
 footer {
-  text-align: center; color: #a0a79e;
-  font-size: 12px; padding: 18px;
+  text-align: center;
+  color: #a0a79e;
+  font-size: 12px;
+  padding: 18px;
 }
+button { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -200,17 +317,13 @@ footer {
 </section>
 <section class="card">
   <h2>💭 Meine Gedanken</h2>
-  <div class="note-form">
-    <textarea id="thoughtInput" placeholder="Was geht dir gerade durch den Kopf?"></textarea>
-    <select id="categorySelect"></select>
-    <button class="note-save" onclick="addThought()">Gedanken speichern +</button>
-  </div>
-  <div class="hint">Deine Gedanken bleiben privat auf deinem Gerät gespeichert.</div>
-</section>
-<section class="card">
-  <h2>🗂️ Nach Kategorien</h2>
-  <div id="thoughtList"></div>
-  <button class="manage-categories" onclick="addCategory()">+ Neue Kategorie hinzufügen</button>
+  <p class="board-intro">
+    Deine persönliche Pinnwand. Schreibe direkt in die Kacheln,
+    verschiebe sie und passe ihre Größe an.
+  </p>
+  <button class="board-add" onclick="addCategory()">＋ Neue Kachel erstellen</button>
+  <div class="board" id="board"></div>
+  <div class="hint">Deine Gedanken werden automatisch und privat auf deinem Gerät gespeichert.</div>
 </section>
 <footer>Ein bisschen mehr Klarheit. Jeden Tag. 🌿</footer>
 <script>
@@ -226,24 +339,73 @@ const defaultCategories = [
   "❤️ Wünsche",
   "✨ Sonstiges"
 ];
-let categories = JSON.parse(
+const colors = [
+  "#F5DCCB",
+  "#F4E8B8",
+  "#DCEBCF",
+  "#D5E8E2",
+  "#DCE4F3",
+  "#E9DDF0",
+  "#F2DDE0",
+  "#E9E5D9"
+];
+let thoughts = JSON.parse(localStorage.getItem("klarThoughts") || "[]");
+let storedCategories = JSON.parse(
   localStorage.getItem("klarCategories") ||
   JSON.stringify(defaultCategories)
 );
-let thoughts;
-if (localStorage.getItem("klarThoughts") === null) {
-  thoughts = [];
-  const oldNote = localStorage.getItem("klarNotes") || "";
-  if (oldNote.trim()) {
-    thoughts.push({
-      id: Date.now(),
-      text: oldNote.trim(),
-      category: "✨ Sonstiges"
+/* Alte Kategorien und Gedanken übernehmen */
+function initialPosition(index) {
+  const column = index % 2;
+  const row = Math.floor(index / 2);
+  return {
+    x: column === 0 ? 2 : 51,
+    y: 10 + row * 225,
+    w: 47,
+    h: 205
+  };
+}
+let categories = storedCategories.map((item, index) => {
+  const oldPosition = initialPosition(index);
+  if (typeof item === "string") {
+    const oldThoughts = thoughts
+      .filter(t => t.category === item)
+      .map(t => t.text)
+      .filter(Boolean);
+    return {
+      name: item,
+      color: colors[index % colors.length],
+      content: oldThoughts.join("\n\n"),
+      ...oldPosition
+    };
+  }
+  return {
+    name: item.name || "Neue Kachel",
+    color: item.color || colors[index % colors.length],
+    content: item.content || "",
+    x: Number.isFinite(item.x) ? item.x : oldPosition.x,
+    y: Number.isFinite(item.y) ? item.y : oldPosition.y,
+    w: Number.isFinite(item.w) ? item.w : oldPosition.w,
+    h: Number.isFinite(item.h) ? item.h : oldPosition.h
+  };
+});
+/* Gedanken aus Kategorien übernehmen, die nicht mehr existieren */
+thoughts.forEach(thought => {
+  if (!categories.some(c => c.name === thought.category)) {
+    const pos = initialPosition(categories.length);
+    categories.push({
+      name: thought.category || "Sonstiges",
+      color: colors[categories.length % colors.length],
+      content: thought.text || "",
+      ...pos
     });
   }
+});
+/* Alte Gedankenstruktur wird nicht mehr benötigt.
+   Die Inhalte liegen jetzt direkt in den Kacheln. */
+if (thoughts.length) {
+  thoughts = [];
   localStorage.setItem("klarThoughts", JSON.stringify(thoughts));
-} else {
-  thoughts = JSON.parse(localStorage.getItem("klarThoughts"));
 }
 function saveTasks() {
   localStorage.setItem("klarTasks", JSON.stringify(tasks));
@@ -251,12 +413,10 @@ function saveTasks() {
 function saveHistory() {
   localStorage.setItem("klarHistory", JSON.stringify(history));
 }
-function saveThoughts() {
-  localStorage.setItem("klarThoughts", JSON.stringify(thoughts));
-}
 function saveCategories() {
   localStorage.setItem("klarCategories", JSON.stringify(categories));
 }
+saveCategories();
 function dateKey(date) {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
@@ -266,6 +426,7 @@ function dateKey(date) {
 function todayKey() {
   return dateKey(new Date());
 }
+/* AUFGABEN */
 function render() {
   $("tasks").innerHTML = "";
   tasks.forEach((task, index) => {
@@ -312,9 +473,11 @@ function updateProgress() {
   $("progressLabel").textContent = "Dein Tagesfortschritt · " + percent + " %";
   $("progressFill").style.width = percent + "%";
   if (total > 0 && completed === total) {
-    $("successMessage").textContent = "🎉 Großartig! Du hast alle deine Aufgaben geschafft!";
+    $("successMessage").textContent =
+      "🎉 Großartig! Du hast alle deine Aufgaben geschafft!";
   } else if (completed > 0) {
-    $("successMessage").textContent = "Weiter so! Du bist auf einem guten Weg. 🌿";
+    $("successMessage").textContent =
+      "Weiter so! Du bist auf einem guten Weg. 🌿";
   } else {
     $("successMessage").textContent = "Jeder kleine Schritt zählt. 🌿";
   }
@@ -373,148 +536,248 @@ function addTask() {
 $("taskInput").addEventListener("keydown", e => {
   if (e.key === "Enter") addTask();
 });
-function renderCategorySelect() {
-  const select = $("categorySelect");
-  select.innerHTML = "";
-  categories.forEach(category => {
-    const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
-    select.appendChild(option);
-  });
-}
-function addThought() {
-  const field = $("thoughtInput");
-  const text = field.value.trim();
-  const category = $("categorySelect").value;
-  if (!text) {
-    alert("Schreibe zuerst einen Gedanken auf.");
-    return;
-  }
-  thoughts.unshift({
-    id: Date.now() + Math.random(),
-    text,
-    category
-  });
-  saveThoughts();
-  field.value = "";
-  renderThoughts();
-}
+/* PINNWAND */
 function addCategory() {
-  const name = prompt("Wie soll deine neue Kategorie heißen?");
+  const name = prompt("Wie soll deine neue Kachel heißen?");
   if (!name || !name.trim()) return;
   const cleanName = name.trim();
-  if (categories.includes(cleanName)) {
-    alert("Diese Kategorie gibt es bereits.");
+  if (categories.some(c => c.name.toLowerCase() === cleanName.toLowerCase())) {
+    alert("Diese Kachel gibt es bereits.");
     return;
   }
-  categories.push(cleanName);
-  saveCategories();
-  renderCategorySelect();
-  renderThoughts();
+  const picker = document.createElement("input");
+  picker.type = "color";
+  picker.value = colors[categories.length % colors.length];
+  picker.style.position = "fixed";
+  picker.style.left = "-100px";
+  document.body.appendChild(picker);
+  picker.addEventListener("change", () => {
+    const maxY = categories.length
+      ? Math.max(...categories.map(c => c.y + c.h))
+      : 10;
+    const column = categories.length % 2;
+    categories.push({
+      name: cleanName,
+      color: picker.value,
+      content: "",
+      x: column === 0 ? 2 : 51,
+      y: column === 0 ? maxY + 15 : maxY + 15,
+      w: 47,
+      h: 205
+    });
+    saveCategories();
+    picker.remove();
+    renderBoard();
+  }, { once: true });
+  picker.addEventListener("cancel", () => picker.remove());
+  picker.click();
 }
-function renameCategory(oldName) {
-  const newName = prompt("Neuer Name für die Kategorie:", oldName);
+function renameCategory(index) {
+  const category = categories[index];
+  const newName = prompt("Neuer Name für die Kachel:", category.name);
   if (!newName || !newName.trim()) return;
   const cleanName = newName.trim();
-  if (categories.includes(cleanName) && cleanName !== oldName) {
-    alert("Diese Kategorie gibt es bereits.");
+  if (categories.some((c, i) =>
+    i !== index && c.name.toLowerCase() === cleanName.toLowerCase()
+  )) {
+    alert("Diesen Namen gibt es bereits.");
     return;
   }
-  categories = categories.map(c => c === oldName ? cleanName : c);
-  thoughts.forEach(thought => {
-    if (thought.category === oldName) thought.category = cleanName;
-  });
+  category.name = cleanName;
   saveCategories();
-  saveThoughts();
-  renderCategorySelect();
-  renderThoughts();
+  renderBoard();
 }
-function deleteCategory(name) {
+function deleteCategory(index) {
   if (categories.length <= 1) {
-    alert("Du brauchst mindestens eine Kategorie.");
+    alert("Du brauchst mindestens eine Kachel.");
     return;
   }
-  if (!confirm("Kategorie „" + name + "“ wirklich löschen? Zugehörige Gedanken werden in eine andere Kategorie verschoben.")) {
-    return;
+  const category = categories[index];
+  if (!confirm(
+    "Kachel „" + category.name +
+    "“ wirklich löschen? Der Inhalt wird in eine andere Kachel verschoben."
+  )) return;
+  const replacementIndex = index === 0 ? 1 : 0;
+  const replacement = categories[replacementIndex];
+  if (category.content.trim()) {
+    replacement.content +=
+      (replacement.content.trim() ? "\n\n" : "") +
+      category.content;
   }
-  const replacement = categories.find(c => c !== name);
-  thoughts.forEach(thought => {
-    if (thought.category === name) thought.category = replacement;
-  });
-  categories = categories.filter(c => c !== name);
+  categories.splice(index, 1);
   saveCategories();
-  saveThoughts();
-  renderCategorySelect();
-  renderThoughts();
+  renderBoard();
 }
-function deleteThought(id) {
-  if (!confirm("Diesen Gedanken wirklich löschen?")) return;
-  thoughts = thoughts.filter(thought => thought.id !== id);
-  saveThoughts();
-  renderThoughts();
+function updateBoardHeight() {
+  const board = $("board");
+  const bottom = categories.length
+    ? Math.max(...categories.map(c => c.y + c.h))
+    : 450;
+  board.style.height = Math.max(450, bottom + 25) + "px";
 }
-function renderThoughts() {
-  const list = $("thoughtList");
-  list.innerHTML = "";
-  categories.forEach(category => {
-    const entries = thoughts.filter(t => t.category === category);
-    const block = document.createElement("div");
-    block.className = "category-block";
+function applyTileGeometry(tile, category) {
+  tile.style.left = category.x + "%";
+  tile.style.top = category.y + "px";
+  tile.style.width = category.w + "%";
+  tile.style.height = category.h + "px";
+}
+function renderBoard() {
+  const board = $("board");
+  board.innerHTML = "";
+  if (!categories.length) {
+    const empty = document.createElement("div");
+    empty.className = "board-empty";
+    empty.textContent = "Deine Pinnwand ist noch leer. Erstelle deine erste Kachel!";
+    board.appendChild(empty);
+    board.style.height = "450px";
+    return;
+  }
+  categories.forEach((category, index) => {
+    const tile = document.createElement("div");
+    tile.className = "tile";
+    tile.dataset.index = index;
+    tile.style.backgroundColor = category.color;
+    applyTileGeometry(tile, category);
     const head = document.createElement("div");
-    head.className = "category-head";
-    const title = document.createElement("div");
-    title.className = "category-title";
-    title.textContent = category;
-    const count = document.createElement("span");
-    count.className = "category-count";
-    count.textContent = entries.length;
-    title.appendChild(count);
-    const actions = document.createElement("div");
-    actions.className = "category-actions";
-    const edit = document.createElement("button");
-    edit.className = "small-btn";
-    edit.textContent = "Umbenennen";
-    edit.addEventListener("click", () => renameCategory(category));
-    const del = document.createElement("button");
-    del.className = "small-btn";
-    del.textContent = "Löschen";
-    del.addEventListener("click", () => deleteCategory(category));
-    actions.append(edit, del);
-    head.append(title, actions);
-    block.appendChild(head);
-    if (entries.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = "Noch keine Gedanken in dieser Kategorie.";
-      block.appendChild(empty);
-    } else {
-      entries.forEach(thought => {
-        const item = document.createElement("div");
-        item.className = "thought";
-        const text = document.createElement("div");
-        text.className = "thought-text";
-        text.textContent = thought.text;
-        const remove = document.createElement("button");
-        remove.className = "thought-delete";
-        remove.textContent = "×";
-        remove.setAttribute("aria-label", "Gedanken löschen");
-        remove.addEventListener("click", () => deleteThought(thought.id));
-        item.append(text, remove);
-        block.appendChild(item);
-      });
-    }
-    list.appendChild(block);
+    head.className = "tile-head";
+    const move = document.createElement("button");
+    move.className = "tile-button move-handle";
+    move.textContent = "⠿";
+    move.title = "Kachel verschieben";
+    move.setAttribute("aria-label", "Kachel verschieben");
+    const name = document.createElement("div");
+    name.className = "tile-name";
+    name.textContent = category.name;
+    const color = document.createElement("input");
+    color.type = "color";
+    color.className = "color-picker";
+    color.value = category.color;
+    color.title = "Farbe ändern";
+    color.setAttribute("aria-label", "Kachelfarbe ändern");
+    color.addEventListener("input", () => {
+      category.color = color.value;
+      tile.style.backgroundColor = color.value;
+      saveCategories();
+    });
+    const rename = document.createElement("button");
+    rename.className = "tile-button";
+    rename.textContent = "✎";
+    rename.title = "Umbenennen";
+    rename.addEventListener("click", () => renameCategory(index));
+    const remove = document.createElement("button");
+    remove.className = "tile-button";
+    remove.textContent = "×";
+    remove.title = "Kachel löschen";
+    remove.addEventListener("click", () => deleteCategory(index));
+    head.append(move, name, color, rename, remove);
+    const textarea = document.createElement("textarea");
+    textarea.className = "tile-text";
+    textarea.placeholder = "Schreibe hier deinen Gedanken ...";
+    textarea.value = category.content;
+    textarea.addEventListener("input", () => {
+      category.content = textarea.value;
+      saveCategories();
+    });
+    const resize = document.createElement("div");
+    resize.className = "resize-handle";
+    resize.textContent = "↘";
+    resize.title = "Größe verändern";
+    head.addEventListener("click", e => {
+      if (e.target === head) return;
+    });
+    tile.append(head, textarea, resize);
+    board.appendChild(tile);
+    enableMove(move, tile, category);
+    enableResize(resize, tile, category);
   });
+  updateBoardHeight();
 }
+/* KACHELN MIT DEM FINGER VERSCHIEBEN */
+function enableMove(handle, tile, category) {
+  let startX = 0;
+  let startY = 0;
+  let originalX = 0;
+  let originalY = 0;
+  let active = false;
+  handle.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    active = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    originalX = category.x;
+    originalY = category.y;
+    tile.style.zIndex = "10";
+    handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener("pointermove", e => {
+    if (!active) return;
+    const boardWidth = $("board").clientWidth;
+    const dx = (e.clientX - startX) / boardWidth * 100;
+    const dy = e.clientY - startY;
+    category.x = Math.max(0, Math.min(100 - category.w, originalX + dx));
+    category.y = Math.max(0, originalY + dy);
+    applyTileGeometry(tile, category);
+    updateBoardHeight();
+  });
+  function stopMove() {
+    if (!active) return;
+    active = false;
+    tile.style.zIndex = "";
+    saveCategories();
+    updateBoardHeight();
+  }
+  handle.addEventListener("pointerup", stopMove);
+  handle.addEventListener("pointercancel", stopMove);
+}
+/* KACHELN FREI VERGRÖSSERN UND VERKLEINERN */
+function enableResize(handle, tile, category) {
+  let startX = 0;
+  let startY = 0;
+  let originalW = 0;
+  let originalH = 0;
+  let active = false;
+  handle.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    e.stopPropagation();
+    active = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    originalW = category.w;
+    originalH = category.h;
+    tile.style.zIndex = "10";
+    handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener("pointermove", e => {
+    if (!active) return;
+    const boardWidth = $("board").clientWidth;
+    const dx = (e.clientX - startX) / boardWidth * 100;
+    const dy = e.clientY - startY;
+    category.w = Math.max(
+      35,
+      Math.min(100 - category.x, originalW + dx)
+    );
+    category.h = Math.max(150, originalH + dy);
+    applyTileGeometry(tile, category);
+    updateBoardHeight();
+  });
+  function stopResize() {
+    if (!active) return;
+    active = false;
+    tile.style.zIndex = "";
+    saveCategories();
+    updateBoardHeight();
+  }
+  handle.addEventListener("pointerup", stopResize);
+  handle.addEventListener("pointercancel", stopResize);
+}
+/* DATUM */
 $("date").textContent = new Intl.DateTimeFormat("de-DE", {
   weekday: "long",
   day: "numeric",
   month: "long",
   year: "numeric"
 }).format(new Date());
-renderCategorySelect();
-renderThoughts();
+renderBoard();
 render();
 </script>
 </body>
