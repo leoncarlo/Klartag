@@ -8,9 +8,7 @@
 <meta name="theme-color" content="#f7f7f2">
 <title>Meine Pinnwand</title>
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 html, body {
   width: 100%;
   height: 100%;
@@ -23,10 +21,7 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding:
-    env(safe-area-inset-top)
-    18px
-    env(safe-area-inset-bottom);
+  padding: env(safe-area-inset-top) 18px env(safe-area-inset-bottom);
   background: #f7f7f2;
   color: #303b34;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -40,13 +35,14 @@ h1 {
   font-size: 25px;
   letter-spacing: -1px;
   margin: 0 0 6px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .intro {
   color: #849087;
   font-size: 13px;
   margin: 0;
 }
-/* ZOOM-STEUERUNG BLEIBT FEST */
 .zoom-controls {
   flex-shrink: 0;
   display: flex;
@@ -70,7 +66,6 @@ h1 {
   min-width: 42px;
   text-align: center;
 }
-/* EIGENER SCROLLBEREICH */
 .board-viewport {
   position: relative;
   width: 100%;
@@ -93,7 +88,6 @@ h1 {
   left: 0;
   transform-origin: top left;
 }
-/* KACHELN */
 .tile {
   position: absolute;
   min-height: 150px;
@@ -142,21 +136,28 @@ h1 {
   flex-shrink: 0;
 }
 .color-picker {
+  appearance: none;
+  -webkit-appearance: none;
   width: 25px;
   height: 25px;
-  padding: 0;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
+  padding: 3px;
+  border: 1px solid #778279;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px #ffffff;
   cursor: pointer;
   flex-shrink: 0;
 }
 .color-picker::-webkit-color-swatch-wrapper {
-  padding: 2px;
+  padding: 0;
 }
 .color-picker::-webkit-color-swatch {
-  border: 0;
-  border-radius: 6px;
+  border: 1px solid #68746b;
+  border-radius: 50%;
+}
+.color-picker::-moz-color-swatch {
+  border: 1px solid #68746b;
+  border-radius: 50%;
 }
 .tile-items {
   display: flex;
@@ -259,7 +260,7 @@ h1 {
 </head>
 <body>
 <header>
-  <h1>Meine Pinnwand</h1>
+  <h1 id="pageTitle">Meine Pinnwand</h1>
   <p class="intro">Ich sammel erstmal meine Gedanken!</p>
 </header>
 <div class="zoom-controls">
@@ -293,6 +294,7 @@ const colors = [
   "#eee7d9"
 ];
 let zoomLevel = 1;
+/* DATEN UND KACHELN */
 function makeCategory(name, index) {
   return {
     name: name,
@@ -304,7 +306,6 @@ function makeCategory(name, index) {
     h: 170
   };
 }
-/* DATEN LADEN */
 function loadCategories() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
@@ -418,7 +419,7 @@ function minimumTileWidth(cat) {
     widestTitleWord + 155
   );
 }
-/* ÜBERLAPPUNGEN PRÜFEN */
+/* ÜBERLAPPUNGEN */
 function overlaps(a, b) {
   return (
     a.x < b.x + b.w &&
@@ -433,11 +434,12 @@ function collides(candidate, currentIndex) {
     return overlaps(candidate, other);
   });
 }
-/*
-  NÄCHSTE FREIE POSITION FINDEN
-  Die Suche startet an der gewünschten Ablageposition.
-  Sie prüft immer größere Bereiche um diese Position.
-*/
+function getLowestBottom() {
+  return categories.reduce(
+    (max, cat) => Math.max(max, cat.y + cat.h),
+    0
+  );
+}
 function findNearestFreePosition(cat, currentIndex) {
   const startX = cat.x;
   const startY = cat.y;
@@ -471,17 +473,13 @@ function findNearestFreePosition(cat, currentIndex) {
       checkPosition(startX - offset, startY + i * step);
       checkPosition(startX + offset, startY + i * step);
     }
-    if (bestPosition) {
-      return bestPosition;
-    }
+    if (bestPosition) return bestPosition;
   }
-  /* Sicherheitslösung: unterhalb aller anderen Kacheln */
   return {
     x: startX,
     y: getLowestBottom() + 15
   };
 }
-/* BEREITS ÜBERLAPPENDE KACHELN BEIM START SORTIEREN */
 function resolveExistingOverlaps() {
   const ordered = categories
     .map((cat, index) => ({ cat, index }))
@@ -502,7 +500,7 @@ function resolveExistingOverlaps() {
     placed.push(cat);
   });
 }
-/* ZOOM UND SCROLLBEREICH */
+/* ZOOM UND SCROLLEN */
 function updateBoardSize() {
   let right = viewport.clientWidth / zoomLevel;
   let bottom = viewport.clientHeight / zoomLevel;
@@ -595,9 +593,7 @@ function render() {
       edit.type = "button";
       edit.textContent = "✎";
       edit.title = "Eintrag bearbeiten";
-      edit.addEventListener("click", () => {
-        editEntry(index, itemIndex);
-      });
+      edit.addEventListener("click", () => editEntry(index, itemIndex));
       const remove = document.createElement("button");
       remove.type = "button";
       remove.textContent = "×";
@@ -658,7 +654,6 @@ function render() {
     setupDrag(tile);
     setupResize(tile);
   });
-  /* TATSÄCHLICHE HÖHE DER KACHELN ÜBERNEHMEN */
   categories.forEach((cat, index) => {
     const tile = board.children[index];
     cat.h = Math.max(cat.h, tile.offsetHeight);
@@ -690,12 +685,6 @@ function editEntry(categoryIndex, itemIndex) {
   }
 }
 /* NEUE KACHEL */
-function getLowestBottom() {
-  return categories.reduce(
-    (max, cat) => Math.max(max, cat.y + cat.h),
-    0
-  );
-}
 function addCategory() {
   const name = prompt("Wie soll deine neue Kachel heißen?");
   if (!name || !name.trim()) return;
@@ -709,7 +698,7 @@ function addCategory() {
   save();
   render();
 }
-/* KACHELN FREI VERSCHIEBEN */
+/* KACHELN VERSCHIEBEN */
 function setupDrag(tile) {
   const handle = tile.querySelector(".drag-handle");
   handle.addEventListener("pointerdown", event => {
@@ -723,11 +712,6 @@ function setupDrag(tile) {
     tile.classList.add("dragging");
     handle.setPointerCapture(event.pointerId);
     function move(e) {
-      /*
-        Während des Ziehens wird KEINE
-        Überlappungsprüfung durchgeführt.
-        Die Kachel darf frei über andere Kacheln wandern.
-      */
       cat.x = Math.max(
         0,
         originalX + (e.clientX - startX) / zoomLevel
@@ -744,11 +728,6 @@ function setupDrag(tile) {
       handle.removeEventListener("pointerup", end);
       handle.removeEventListener("pointercancel", end);
       tile.classList.remove("dragging");
-      /*
-        Erst beim Loslassen wird geprüft.
-        Bei einer Überlappung wird die nächstgelegene
-        freie Position gesucht.
-      */
       if (collides(cat, index)) {
         const freePosition = findNearestFreePosition(cat, index);
         cat.x = freePosition.x;
@@ -764,7 +743,7 @@ function setupDrag(tile) {
     handle.addEventListener("pointercancel", end);
   });
 }
-/* KACHELN VERGRÖSSERN UND VERKLEINERN */
+/* KACHELN GRÖSSER UND KLEINER MACHEN */
 function setupResize(tile) {
   const handle = tile.querySelector(".resize-handle");
   handle.addEventListener("pointerdown", event => {
@@ -811,11 +790,55 @@ function setupResize(tile) {
     handle.addEventListener("pointercancel", end);
   });
 }
-/* ZWEI-FINGER-ZOOM */
+/* VERSTECKTE RESET-FUNKTION */
+let titleTapCount = 0;
+let titleTapTimer = null;
+document.getElementById("pageTitle").addEventListener("click", () => {
+  titleTapCount++;
+  clearTimeout(titleTapTimer);
+  titleTapTimer = setTimeout(() => {
+    titleTapCount = 0;
+  }, 1800);
+  if (titleTapCount >= 7) {
+    titleTapCount = 0;
+    clearTimeout(titleTapTimer);
+    askForFullReset();
+  }
+});
+function askForFullReset() {
+  const firstCheck = confirm(
+    "Möchtest du wirklich deine gesamte Pinnwand zurücksetzen?\n\nAlle Kacheln und Einträge auf diesem Gerät werden gelöscht."
+  );
+  if (!firstCheck) return;
+  const confirmation = prompt(
+    'Zur Sicherheit: Gib bitte RESET ein, um alles zurückzusetzen.'
+  );
+  if (confirmation !== "RESET") {
+    alert("Der Reset wurde abgebrochen. Deine Daten bleiben erhalten.");
+    return;
+  }
+  const keysToDelete = [
+    "klarCategories",
+    "klarThoughts",
+    "klarNotes",
+    "klarTasks",
+    "klarHistory"
+  ];
+  keysToDelete.forEach(key => {
+    localStorage.removeItem(key);
+  });
+  alert("Die Pinnwand wurde zurückgesetzt.");
+  location.reload();
+}
+/* ZWEI-FINGER-ZOOM MIT 100-%-EINRASTUNG */
 let pinchStartDistance = 0;
 let pinchStartZoom = 1;
 let pinchWorldX = 0;
 let pinchWorldY = 0;
+let pinchSnapped = false;
+const SNAP_ZOOM = 1;
+const SNAP_RANGE = 0.045;
+const SNAP_RELEASE_RANGE = 0.09;
 function getPinchDistance(touches) {
   const dx = touches[0].clientX - touches[1].clientX;
   const dy = touches[0].clientY - touches[1].clientY;
@@ -835,6 +858,7 @@ viewport.addEventListener("touchstart", event => {
     pinchStartZoom = zoomLevel;
     pinchWorldX = (viewport.scrollLeft + focalX) / zoomLevel;
     pinchWorldY = (viewport.scrollTop + focalY) / zoomLevel;
+    pinchSnapped = false;
   }
 }, { passive: false });
 viewport.addEventListener("touchmove", event => {
@@ -847,7 +871,7 @@ viewport.addEventListener("touchmove", event => {
       (event.touches[0].clientY + event.touches[1].clientY) / 2;
     const focalX = midX - rect.left;
     const focalY = midY - rect.top;
-    const newZoom = Math.min(
+    const rawZoom = Math.min(
       1.5,
       Math.max(
         0.4,
@@ -855,7 +879,24 @@ viewport.addEventListener("touchmove", event => {
         getPinchDistance(event.touches) / pinchStartDistance
       )
     );
-    zoomLevel = newZoom;
+    /*
+      Einrasten bei 100 %:
+      Innerhalb von 4,5 % wird auf 100 % gesetzt.
+      Erst ab 9 % Abstand wird die Einrastung wieder gelöst.
+    */
+    if (
+      pinchSnapped &&
+      Math.abs(rawZoom - SNAP_ZOOM) > SNAP_RELEASE_RANGE
+    ) {
+      pinchSnapped = false;
+    }
+    if (
+      !pinchSnapped &&
+      Math.abs(rawZoom - SNAP_ZOOM) <= SNAP_RANGE
+    ) {
+      pinchSnapped = true;
+    }
+    zoomLevel = pinchSnapped ? SNAP_ZOOM : rawZoom;
     updateBoardSize();
     viewport.scrollLeft = pinchWorldX * zoomLevel - focalX;
     viewport.scrollTop = pinchWorldY * zoomLevel - focalY;
@@ -866,10 +907,12 @@ viewport.addEventListener("touchmove", event => {
 viewport.addEventListener("touchend", event => {
   if (event.touches.length < 2) {
     pinchStartDistance = 0;
+    pinchSnapped = false;
   }
 });
 viewport.addEventListener("touchcancel", () => {
   pinchStartDistance = 0;
+  pinchSnapped = false;
 });
 /* START */
 resolveExistingOverlaps();
